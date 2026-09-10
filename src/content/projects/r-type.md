@@ -4,6 +4,7 @@ order: 2
 repository: https://github.com/QUINTIN-Killian/R-Type
 stack:
   - C++
+  - SFML
   - ECS
   - Networking
 screenshots:

@@ -4,6 +4,7 @@ order: 10
 repository: https://github.com/QUINTIN-Killian/my_hunter
 stack:
   - C
+  - CSFML
 screenshots:
   - ../../assets/projects/my-hunter-1.png
   - ../../assets/projects/my-hunter-2.png

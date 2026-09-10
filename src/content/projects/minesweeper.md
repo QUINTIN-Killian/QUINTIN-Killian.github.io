@@ -4,6 +4,7 @@ order: 7
 repository: https://github.com/QUINTIN-Killian/MineSweeper
 stack:
   - C
+  - CSFML
 screenshots:
   - ../../assets/projects/minesweeper-1.png
   - ../../assets/projects/minesweeper-2.png

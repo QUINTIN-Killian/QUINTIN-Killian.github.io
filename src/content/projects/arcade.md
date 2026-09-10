@@ -4,6 +4,9 @@ order: 5
 repository: https://github.com/QUINTIN-Killian/Arcade
 stack:
   - C++
+  - SFML
+  - SDL2
+  - ncurses
   - Shared libraries
 screenshots:
   - ../../assets/projects/arcade-1.png

@@ -5,6 +5,7 @@ repository: https://github.com/QUINTIN-Killian/Zappy
 stack:
   - C
   - C++
+  - SFML
   - Networking
 screenshots:
   - ../../assets/projects/zappy-1.png
