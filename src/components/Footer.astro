@@ -2,7 +2,13 @@
 import Icon from "./Icon.astro";
 import { site } from "../data/site";
 import { socials } from "../data/socials";
+import type { Lang } from "../i18n/config";
 
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
 const currentYear = new Date().getFullYear();
 const years = currentYear > site.startYear ? `${site.startYear}–${currentYear}` : site.startYear;
 ---
@@ -21,7 +27,7 @@ const years = currentYear > site.startYear ? `${site.startYear}–${currentYear}
             rel="noopener noreferrer"
             class="grid size-9 place-items-center rounded-lg border border-line text-ink-muted transition-colors hover:border-line-strong hover:text-accent"
           >
-            <span class="sr-only">{social.name}</span>
+            <span class="sr-only">{social.name[lang]}</span>
             <Icon name={social.icon} class="size-4" />
           </a>
         </li>

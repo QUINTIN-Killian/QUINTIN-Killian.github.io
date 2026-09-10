@@ -4,17 +4,22 @@ import { z } from "astro/zod";
 
 import { projectCategories } from "./data/projects";
 
-/** Paragraphs of the biography shown on the about page. */
+/** Text repeated in every language. Keep the keys in sync with `Lang`. */
+const localizedText = z.object({
+  en: z.string(),
+});
+
+/** Paragraphs of the biography, one folder per language. */
 const bio = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/bio" }),
+  loader: glob({ pattern: "*/*.md", base: "./src/content/bio" }),
   schema: z.object({
     order: z.number().int().positive(),
   }),
 });
 
-/** Questions and answers of the about page FAQ. */
+/** Questions and answers of the about page FAQ, one folder per language. */
 const faq = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/faq" }),
+  loader: glob({ pattern: "*/*.md", base: "./src/content/faq" }),
   schema: z.object({
     question: z.string(),
     order: z.number().int().positive(),
@@ -33,6 +38,7 @@ const projects = defineCollection({
       /** Playable or browsable build, when there is one. */
       demo: z.url().optional(),
       stack: z.array(z.string()).nonempty(),
+      description: localizedText,
       screenshots: z.array(image()).default([]),
     }),
 });

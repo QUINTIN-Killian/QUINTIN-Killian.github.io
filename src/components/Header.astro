@@ -1,14 +1,27 @@
 ---
 import Icon from "./Icon.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import { isCurrentPath, navigation, site } from "../data/site";
+import { getNavigation, isCurrentPath, routes, site } from "../data/site";
+import { localePath, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
 
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const navigation = getNavigation(lang);
 const { pathname } = Astro.url;
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b border-line bg-canvas/70 backdrop-blur-xl">
   <div class="mx-auto flex h-full max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-    <a href="/" class="group flex items-center gap-2.5" aria-label={`${site.name} — home`}>
+    <a
+      href={localePath(lang, routes.home)}
+      class="group flex items-center gap-2.5"
+      aria-label={t("nav.home.aria")}
+    >
       <span class="grid size-8 place-items-center rounded-lg border border-line-strong bg-panel-strong font-display text-sm font-bold text-accent">
         KQ
       </span>
@@ -18,7 +31,7 @@ const { pathname } = Astro.url;
     </a>
 
     <div class="flex items-center gap-2">
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+      <nav class="hidden items-center gap-1 md:flex" aria-label={t("nav.main")}>
         {navigation.map((item) => {
           const current = isCurrentPath(pathname, item.href);
           return (
@@ -58,7 +71,7 @@ const { pathname } = Astro.url;
         })}
       </nav>
 
-      <ThemeToggle />
+      <ThemeToggle lang={lang} />
 
       <button
         type="button"
@@ -67,7 +80,7 @@ const { pathname } = Astro.url;
         aria-controls="mobile-menu"
         aria-expanded="false"
       >
-        <span class="sr-only">Open the menu</span>
+        <span class="sr-only">{t("nav.openMenu")}</span>
         <span class="burger" aria-hidden="true"></span>
       </button>
     </div>
@@ -79,7 +92,7 @@ const { pathname } = Astro.url;
   class="fixed inset-0 z-40 bg-canvas/95 pt-(--header-height) backdrop-blur-xl md:hidden"
   hidden
 >
-  <nav class="flex flex-col gap-1 p-6" aria-label="Main">
+  <nav class="flex flex-col gap-1 p-6" aria-label={t("nav.main")}>
     {navigation.map((item) => (
       <a
         href={item.href}

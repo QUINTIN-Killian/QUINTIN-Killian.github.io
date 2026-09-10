@@ -5,8 +5,9 @@ category: software
 repository: https://github.com/QUINTIN-Killian/Wolfram
 stack:
   - Haskell
+description:
+  en: >-
+    Wolfram is a Haskell project that generates and displays the 256 cellular automaton rules
+    theorised by the computer scientist and physicist Stephen Wolfram.
 screenshots: []
 ---
-
-Wolfram is a Haskell project that generates and displays the 256 cellular automaton rules theorised
-by the computer scientist and physicist Stephen Wolfram.

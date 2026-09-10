@@ -1,20 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import { routes } from "../data/site";
+import { defaultLang, localePath } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+
+// GitHub Pages serves a single 404 document for the whole site, so this page
+// stays in the default language.
+const lang = defaultLang;
+const t = useTranslations(lang);
 ---
 
-<BaseLayout title="Page not found" description="This page does not exist.">
+<BaseLayout
+  lang={lang}
+  path="/404/"
+  title={t("notFound.title")}
+  description={t("notFound.description")}
+>
   <section class="flex min-h-[calc(100dvh-var(--header-height))] flex-col items-center justify-center gap-6 py-20 text-center">
     <p class="font-mono text-sm text-accent">404</p>
-    <h1 class="font-display text-4xl font-bold sm:text-5xl">This page does not exist</h1>
-    <p class="lead max-w-md">
-      The link you followed is broken, or the page has moved somewhere else.
-    </p>
+    <h1 class="font-display text-4xl font-bold sm:text-5xl">{t("notFound.title")}</h1>
+    <p class="lead max-w-md">{t("notFound.lead")}</p>
     <a
-      href="/"
+      href={localePath(lang, routes.home)}
       class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-medium text-canvas transition-colors hover:bg-accent-strong"
     >
-      Back to the home page
+      {t("notFound.back")}
       <Icon name="arrow" class="size-4" />
     </a>
   </section>

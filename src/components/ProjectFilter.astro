@@ -1,27 +1,31 @@
 ---
 import { categoryLabels, projectCategories, type ProjectCategory } from "../data/projects";
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
 
 interface Props {
+  lang: Lang;
   /** How many projects each category holds, used to label and hide empty filters. */
   counts: Record<ProjectCategory, number>;
   total: number;
 }
 
-const { counts, total } = Astro.props;
+const { lang, counts, total } = Astro.props;
+const t = useTranslations(lang);
 
 const filters = [
-  { value: "all", label: "All", count: total },
+  { value: "all", label: t("projects.filterAll"), count: total },
   ...projectCategories
     .filter((category) => counts[category] > 0)
     .map((category) => ({
       value: category,
-      label: categoryLabels[category],
+      label: categoryLabels[category][lang],
       count: counts[category],
     })),
 ];
 ---
 
-<div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter the projects by category">
+<div class="mb-8 flex flex-wrap gap-2" role="group" aria-label={t("projects.filterAria")}>
   {filters.map((filter) => (
     <button
       type="button"

@@ -4,22 +4,34 @@ import Background from "../components/Background.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { site } from "../data/site";
+import { languageCodes, localePath, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
 import { themeScript } from "../lib/theme";
 import "../styles/global.css";
 
 interface Props {
+  lang: Lang;
+  /** Route of the page without its locale prefix, used to build the alternates. */
+  path: string;
   /** Page name, appended to the site title. */
   title?: string;
   description?: string;
 }
 
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { lang, path, title, description } = Astro.props;
+const t = useTranslations(lang);
+
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${t("site.role")}`;
+const pageDescription = description ?? t("site.description");
+const canonical = new URL(localePath(lang, path), Astro.site);
+const alternates = languageCodes.map((code) => ({
+  code,
+  href: new URL(localePath(code, path), Astro.site).href,
+}));
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <script is:inline set:html={themeScript}></script>
@@ -28,16 +40,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {alternates.map(({ code, href }) => (
+      <link rel="alternate" hreflang={code} href={href} />
+    ))}
 
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription} />
     <meta name="author" content={site.name} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang} />
     <meta name="twitter:card" content="summary" />
 
     <Font cssVariable="--font-space-grotesk" preload />
@@ -47,13 +63,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-60 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-medium focus:text-canvas"
     >
-      Skip to content
+      {t("action.skipToContent")}
     </a>
     <Background />
-    <Header />
+    <Header lang={lang} />
     <main id="main" class="mx-auto w-full max-w-5xl grow px-4 pt-(--header-height) sm:px-6">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

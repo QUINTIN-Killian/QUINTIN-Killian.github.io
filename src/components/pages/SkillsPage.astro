@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../PageHeader.astro";
+import SkillTile from "../SkillTile.astro";
+import { routes } from "../../data/site";
+import { skillGroups, softSkills } from "../../data/skills";
+import type { Lang } from "../../i18n/config";
+import { useTranslations } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path={routes.skills}
+  title={t("nav.skills")}
+  description={t("skills.description")}
+>
+  <PageHeader eyebrow={t("nav.skills")} title={t("skills.title")}>
+    {t("skills.lead")}
+  </PageHeader>
+
+  <div class="grid gap-6 md:grid-cols-3">
+    {skillGroups.map((group) => (
+      <section class:list={["panel p-6 sm:p-8", group.wide && "md:col-span-3"]}>
+        <h2 class="font-display text-lg font-semibold">{group.title[lang]}</h2>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {group.skills.map((skill) => (
+            <SkillTile skill={skill} />
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="panel p-6 sm:p-8 md:col-span-3">
+      <h2 class="font-display text-lg font-semibold">{t("skills.softSkills")}</h2>
+      <ul class="mt-6 flex flex-wrap gap-2">
+        {softSkills.map((skill) => (
+          <li class="rounded-full border border-line bg-panel-strong px-3.5 py-1.5 text-sm text-ink-muted">
+            {skill[lang]}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

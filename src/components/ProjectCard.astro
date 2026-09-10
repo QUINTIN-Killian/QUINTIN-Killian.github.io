@@ -3,8 +3,11 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import type { ProjectCategory } from "../data/projects";
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
 
 interface Props {
+  lang: Lang;
   name: string;
   category: ProjectCategory;
   repository: string;
@@ -13,7 +16,8 @@ interface Props {
   screenshots: ImageMetadata[];
 }
 
-const { name, category, repository, demo, stack, screenshots } = Astro.props;
+const { lang, name, category, repository, demo, stack, screenshots } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <article
@@ -28,7 +32,7 @@ const { name, category, repository, demo, stack, screenshots } = Astro.props;
       screenshots.map((screenshot, index) => (
         <Image
           src={screenshot}
-          alt={`${name} screenshot ${index + 1}`}
+          alt={`${name} ${t("projects.screenshot")} ${index + 1}`}
           widths={[480, 960]}
           sizes="(min-width: 768px) 480px, 100vw"
           loading="lazy"
@@ -88,7 +92,7 @@ const { name, category, repository, demo, stack, screenshots } = Astro.props;
     <div class="flex flex-wrap items-center gap-4 border-t border-line pt-3 text-sm">
       <span class="inline-flex items-center gap-1.5 text-ink-muted">
         <Icon name="github" class="size-4" />
-        Repository
+        {t("projects.repository")}
       </span>
       {demo && (
         <a
@@ -98,7 +102,7 @@ const { name, category, repository, demo, stack, screenshots } = Astro.props;
           class="relative z-10 inline-flex items-center gap-1.5 text-accent hover:underline"
         >
           <Icon name="play" class="size-4" />
-          Play it
+          {t("projects.playIt")}
         </a>
       )}
     </div>

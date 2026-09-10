@@ -1,8 +1,9 @@
 import type { IconName } from "../components/icons";
+import type { LocalizedText } from "../i18n/config";
 
 export interface Social {
   /** Platform name, used as the card title. */
-  name: string;
+  name: LocalizedText;
   /** Handle or address shown underneath. */
   handle: string;
   href: string;
@@ -11,19 +12,19 @@ export interface Social {
 
 export const socials: Social[] = [
   {
-    name: "GitHub",
+    name: { en: "GitHub" },
     handle: "@QUINTIN-Killian",
     href: "https://github.com/QUINTIN-Killian",
     icon: "github",
   },
   {
-    name: "LinkedIn",
+    name: { en: "LinkedIn" },
     handle: "Killian QUINTIN",
     href: "https://www.linkedin.com/in/killian-quintin-85b6aa2a8",
     icon: "linkedin",
   },
   {
-    name: "Email",
+    name: { en: "Email" },
     handle: "killian.quintin@epitech.eu",
     href: "mailto:killian.quintin@epitech.eu",
     icon: "mail",

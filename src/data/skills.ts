@@ -1,5 +1,7 @@
 import type { ImageMetadata } from "astro";
 
+import type { LocalizedText } from "../i18n/config";
+
 import bash from "../assets/logos/bash.png";
 import c from "../assets/logos/c.png";
 import cpp from "../assets/logos/cpp.png";
@@ -31,7 +33,7 @@ export interface Skill {
 }
 
 export interface SkillGroup {
-  title: string;
+  title: LocalizedText;
   /** Long groups take the full width of the grid instead of a single column. */
   wide?: boolean;
   skills: Skill[];
@@ -39,7 +41,7 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Programming languages",
+    title: { en: "Programming languages" },
     wide: true,
     skills: [
       { name: "C", logo: c },
@@ -57,7 +59,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Libraries and frameworks",
+    title: { en: "Libraries and frameworks" },
     wide: true,
     skills: [
       { name: "SFML", mark: "SF" },
@@ -71,14 +73,14 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Game engines",
+    title: { en: "Game engines" },
     skills: [
       { name: "Godot", logo: godot },
       { name: "Unity", logo: unity },
     ],
   },
   {
-    title: "Tools",
+    title: { en: "Tools" },
     skills: [
       { name: "Git", logo: git },
       { name: "GitHub", logo: github, plate: true },
@@ -86,7 +88,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "LLMs",
+    title: { en: "LLMs" },
     skills: [
       { name: "Claude", mark: "Cl" },
       { name: "Gemini", mark: "Gm" },
@@ -94,24 +96,24 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const softSkills: string[] = [
-  "Communication",
-  "Teamwork",
-  "Time management",
-  "Project management",
-  "Working under pressure",
-  "Open-mindedness",
-  "Leadership",
-  "Empathy",
-  "Creativity",
-  "Decision-making",
-  "Curiosity",
-  "Organisation",
-  "Perseverance",
-  "Autonomy",
-  "Team spirit",
-  "Rigour",
-  "Analysis",
-  "Synthesis",
-  "Determination",
+export const softSkills: LocalizedText[] = [
+  { en: "Communication" },
+  { en: "Teamwork" },
+  { en: "Time management" },
+  { en: "Project management" },
+  { en: "Working under pressure" },
+  { en: "Open-mindedness" },
+  { en: "Leadership" },
+  { en: "Empathy" },
+  { en: "Creativity" },
+  { en: "Decision-making" },
+  { en: "Curiosity" },
+  { en: "Organisation" },
+  { en: "Perseverance" },
+  { en: "Autonomy" },
+  { en: "Team spirit" },
+  { en: "Rigour" },
+  { en: "Analysis" },
+  { en: "Synthesis" },
+  { en: "Determination" },
 ];

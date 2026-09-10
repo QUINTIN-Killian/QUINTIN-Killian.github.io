@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../PageHeader.astro";
+import ProjectCard from "../ProjectCard.astro";
+import ProjectFilter from "../ProjectFilter.astro";
+import { projectCategories, type ProjectCategory } from "../../data/projects";
+import { routes } from "../../data/site";
+import type { Lang } from "../../i18n/config";
+import { useTranslations } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const projects = (await getCollection("projects"))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.order - b.order);
+
+const counts = Object.fromEntries(
+  projectCategories.map((category) => [
+    category,
+    projects.filter((project) => project.category === category).length,
+  ]),
+) as Record<ProjectCategory, number>;
+---
+
+<BaseLayout
+  lang={lang}
+  path={routes.projects}
+  title={t("nav.projects")}
+  description={t("projects.description")}
+>
+  <PageHeader eyebrow={t("nav.projects")} title={t("projects.title")}>
+    {t("projects.lead")}
+  </PageHeader>
+
+  <ProjectFilter lang={lang} counts={counts} total={projects.length} />
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {projects.map((project) => (
+      <ProjectCard
+        lang={lang}
+        name={project.name}
+        category={project.category}
+        repository={project.repository}
+        demo={project.demo}
+        stack={project.stack}
+        screenshots={project.screenshots}
+      >
+        {project.description[lang]}
+      </ProjectCard>
+    ))}
+  </div>
+</BaseLayout>

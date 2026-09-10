@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FaqItem from "../FaqItem.astro";
+import profilePicture from "../../assets/profile.jpg";
+import { routes, site } from "../../data/site";
+import type { Lang } from "../../i18n/config";
+import { useTranslations } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const inLang = ({ id }: { id: string }) => id.startsWith(`${lang}/`);
+
+const bioEntries = (await getCollection("bio", inLang)).sort((a, b) => a.data.order - b.data.order);
+const paragraphs = await Promise.all(
+  bioEntries.map(async (entry) => (await render(entry)).Content),
+);
+
+const faqEntries = (await getCollection("faq", inLang)).sort((a, b) => a.data.order - b.data.order);
+const questions = await Promise.all(
+  faqEntries.map(async (entry) => ({
+    question: entry.data.question,
+    Answer: (await render(entry)).Content,
+  })),
+);
+---
+
+<BaseLayout
+  lang={lang}
+  path={routes.about}
+  title={t("about.title")}
+  description={t("about.description")}
+>
+  <section class="flex flex-col items-center gap-6 pt-20 pb-12 sm:flex-row sm:gap-8">
+    <Image
+      src={profilePicture}
+      alt={site.name}
+      width={256}
+      densities={[1, 2]}
+      loading="eager"
+      class="size-28 shrink-0 rounded-full border border-line-strong object-cover"
+    />
+    <div class="text-center sm:text-left">
+      <p class="eyebrow justify-center sm:justify-start">{t("about.title")}</p>
+      <h1 class="mt-3 font-display text-4xl font-bold sm:text-5xl">{site.name}</h1>
+      <p class="mt-2 text-ink-muted">{t("about.role")}</p>
+    </div>
+  </section>
+
+  <section id="bio">
+    <h2 class="font-display text-2xl font-semibold">{t("about.biography")}</h2>
+    <div class="panel prose mt-6 p-6 sm:p-8">
+      {paragraphs.map((Paragraph) => (
+        <Paragraph />
+      ))}
+    </div>
+  </section>
+
+  <section id="faq" class="mt-20">
+    <h2 class="font-display text-2xl font-semibold">{t("about.faq")}</h2>
+    <p class="lead mt-2 max-w-2xl">{t("about.faqLead")}</p>
+    <div class="mt-6 flex flex-col gap-3">
+      {questions.map(({ question, Answer }) => (
+        <FaqItem question={question}>
+          <Answer />
+        </FaqItem>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

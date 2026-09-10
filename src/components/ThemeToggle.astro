@@ -1,6 +1,14 @@
 ---
 import Icon from "./Icon.astro";
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
 import { TOGGLE_ID } from "../lib/theme";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
 ---
 
 <button
@@ -8,7 +16,7 @@ import { TOGGLE_ID } from "../lib/theme";
   id={TOGGLE_ID}
   class="grid size-9 place-items-center rounded-lg border border-line text-ink-muted transition-colors hover:border-line-strong hover:text-accent"
 >
-  <span class="sr-only">Switch colour theme</span>
+  <span class="sr-only">{t("action.switchTheme")}</span>
   <Icon name="sun" class="icon-sun size-4" />
   <Icon name="moon" class="icon-moon size-4" />
 </button>
