@@ -1,13 +1,13 @@
 ---
-import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import SkillTile from "../components/SkillTile.astro";
 import { skillGroups, softSkills } from "../data/skills";
 ---
 
 <BaseLayout
   title="Skills"
-  description="Programming languages, game engines, frameworks, tools and soft skills of Killian QUINTIN."
+  description="Programming languages, libraries, game engines, tools and soft skills of Killian QUINTIN."
 >
   <PageHeader eyebrow="Skills" title="My skills">
     Discover the skills I have developed over the years, from the languages I write every day to the
@@ -20,16 +20,7 @@ import { skillGroups, softSkills } from "../data/skills";
         <h2 class="font-display text-lg font-semibold">{group.title}</h2>
         <ul class="mt-6 flex flex-wrap gap-2">
           {group.skills.map((skill) => (
-            <li class="group flex w-22 flex-col items-center gap-3 rounded-xl border border-transparent p-3 transition-colors hover:border-line hover:bg-panel-strong">
-              <Image
-                src={skill.logo}
-                alt=""
-                width={96}
-                densities={[1, 2]}
-                class="h-10 w-auto max-w-14 object-contain transition-transform group-hover:scale-110"
-              />
-              <span class="text-center text-sm text-ink-muted">{skill.name}</span>
-            </li>
+            <SkillTile skill={skill} />
           ))}
         </ul>
       </section>

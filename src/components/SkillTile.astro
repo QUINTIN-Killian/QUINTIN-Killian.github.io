@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import type { Skill } from "../data/skills";
+
+interface Props {
+  skill: Skill;
+}
+
+const { skill } = Astro.props;
+const mark = skill.mark ?? skill.name.slice(0, 2);
+---
+
+<li class="group flex w-22 flex-col items-center gap-3 rounded-xl border border-transparent p-3 transition-colors hover:border-line hover:bg-panel-strong">
+  {skill.logo ? (
+    <Image
+      src={skill.logo}
+      alt=""
+      width={96}
+      densities={[1, 2]}
+      class="h-10 w-auto max-w-14 object-contain transition-transform group-hover:scale-110"
+    />
+  ) : (
+    <span class="grid size-10 place-items-center rounded-lg border border-line-strong bg-panel-strong font-mono text-xs font-semibold text-accent">
+      {mark}
+    </span>
+  )}
+  <span class="text-center text-sm text-ink-muted">{skill.name}</span>
+</li>

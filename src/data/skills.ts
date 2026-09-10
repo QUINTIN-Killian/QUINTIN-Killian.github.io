@@ -22,7 +22,10 @@ import unity from "../assets/logos/unity.png";
 
 export interface Skill {
   name: string;
-  logo: ImageMetadata;
+  /** Drop a logo in `src/assets/logos/` and import it here to replace the mark. */
+  logo?: ImageMetadata;
+  /** Two or three characters shown instead of a logo. Defaults to the first two of the name. */
+  mark?: string;
 }
 
 export interface SkillGroup {
@@ -52,17 +55,24 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    title: "Libraries and frameworks",
+    wide: true,
+    skills: [
+      { name: "SFML", mark: "SF" },
+      { name: "CSFML", mark: "CS" },
+      { name: "SDL2", mark: "SDL" },
+      { name: "raylib", mark: "ray" },
+      { name: "ncurses", mark: "nc" },
+      { name: "Slint", mark: "Sl" },
+      { name: "Django", logo: django },
+      { name: "React", logo: react },
+    ],
+  },
+  {
     title: "Game engines",
     skills: [
       { name: "Godot", logo: godot },
       { name: "Unity", logo: unity },
-    ],
-  },
-  {
-    title: "Libraries and frameworks",
-    skills: [
-      { name: "Django", logo: django },
-      { name: "React", logo: react },
     ],
   },
   {
@@ -71,6 +81,13 @@ export const skillGroups: SkillGroup[] = [
       { name: "Git", logo: git },
       { name: "GitHub", logo: github },
       { name: "Trello", logo: trello },
+    ],
+  },
+  {
+    title: "LLMs",
+    skills: [
+      { name: "Claude", mark: "Cl" },
+      { name: "Gemini", mark: "Gm" },
     ],
   },
 ];
