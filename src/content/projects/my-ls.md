@@ -1,6 +1,7 @@
 ---
 name: my_ls
 order: 23
+category: software
 repository: https://github.com/QUINTIN-Killian/my_ls
 stack:
   - C

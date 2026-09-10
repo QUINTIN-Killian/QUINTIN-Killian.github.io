@@ -1,6 +1,7 @@
 ---
 name: my_hunter
 order: 10
+category: game
 repository: https://github.com/QUINTIN-Killian/my_hunter
 stack:
   - C

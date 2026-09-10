@@ -1,6 +1,7 @@
 ---
 name: Wolfram
 order: 21
+category: software
 repository: https://github.com/QUINTIN-Killian/Wolfram
 stack:
   - Haskell

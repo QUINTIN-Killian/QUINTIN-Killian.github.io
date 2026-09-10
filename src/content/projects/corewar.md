@@ -1,6 +1,7 @@
 ---
 name: Corewar
 order: 18
+category: software
 repository: https://github.com/QUINTIN-Killian/Corewar
 stack:
   - C

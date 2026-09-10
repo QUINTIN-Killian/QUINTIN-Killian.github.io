@@ -2,6 +2,8 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+import { projectCategories } from "./data/projects";
+
 /** Paragraphs of the biography shown on the about page. */
 const bio = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/bio" }),
@@ -26,6 +28,7 @@ const projects = defineCollection({
     z.object({
       name: z.string(),
       order: z.number().int().positive(),
+      category: z.enum(projectCategories),
       repository: z.url(),
       /** Playable or browsable build, when there is one. */
       demo: z.url().optional(),

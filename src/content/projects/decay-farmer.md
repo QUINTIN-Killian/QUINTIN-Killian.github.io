@@ -1,6 +1,7 @@
 ---
 name: Decay Farmer
 order: 3
+category: game
 repository: https://github.com/QUINTIN-Killian/Decay-Farmer
 demo: https://killian-zz.itch.io/decay-farmer
 stack:

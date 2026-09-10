@@ -1,6 +1,7 @@
 ---
 name: Vortex
 order: 1
+category: software
 repository: https://github.com/vortexfiles/www
 stack:
   - Rust

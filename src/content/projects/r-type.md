@@ -1,6 +1,7 @@
 ---
 name: R-Type
 order: 2
+category: game
 repository: https://github.com/QUINTIN-Killian/R-Type
 stack:
   - C++

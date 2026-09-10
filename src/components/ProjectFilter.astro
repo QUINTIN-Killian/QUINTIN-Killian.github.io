@@ -1,0 +1,54 @@
+---
+import { categoryLabels, projectCategories, type ProjectCategory } from "../data/projects";
+
+interface Props {
+  /** How many projects each category holds, used to label and hide empty filters. */
+  counts: Record<ProjectCategory, number>;
+  total: number;
+}
+
+const { counts, total } = Astro.props;
+
+const filters = [
+  { value: "all", label: "All", count: total },
+  ...projectCategories
+    .filter((category) => counts[category] > 0)
+    .map((category) => ({
+      value: category,
+      label: categoryLabels[category],
+      count: counts[category],
+    })),
+];
+---
+
+<div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter the projects by category">
+  {filters.map((filter) => (
+    <button
+      type="button"
+      data-filter={filter.value}
+      aria-pressed={filter.value === "all"}
+      class="rounded-full border border-line px-4 py-1.5 text-sm text-ink-muted transition-colors hover:border-line-strong hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas"
+    >
+      {filter.label}
+      <span class="ml-1 opacity-60">{filter.count}</span>
+    </button>
+  ))}
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-project-category]");
+
+  const apply = (filter: string) => {
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+    }
+    for (const card of cards) {
+      card.hidden = filter !== "all" && card.dataset.projectCategory !== filter;
+    }
+  };
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => apply(button.dataset.filter ?? "all"));
+  }
+</script>

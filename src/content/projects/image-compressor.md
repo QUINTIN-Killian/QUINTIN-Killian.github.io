@@ -1,6 +1,7 @@
 ---
 name: ImageCompressor
 order: 14
+category: software
 repository: https://github.com/QUINTIN-Killian/ImageCompressor
 stack:
   - Haskell
