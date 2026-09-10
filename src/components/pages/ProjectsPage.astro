@@ -33,6 +33,7 @@ const counts = Object.fromEntries(
   path={routes.projects}
   title={t("nav.projects")}
   description={t("projects.description")}
+  width="wide"
 >
   <PageHeader eyebrow={t("nav.projects")} title={t("projects.title")}>
     {t("projects.lead")}
@@ -40,7 +41,7 @@ const counts = Object.fromEntries(
 
   <ProjectFilter lang={lang} counts={counts} total={projects.length} />
 
-  <div class="grid gap-6 md:grid-cols-2">
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
     {projects.map((project) => (
       <ProjectCard
         lang={lang}

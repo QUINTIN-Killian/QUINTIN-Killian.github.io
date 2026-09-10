@@ -34,7 +34,7 @@ const t = useTranslations(lang);
           src={screenshot}
           alt={`${name} ${t("projects.screenshot")} ${index + 1}`}
           widths={[480, 960]}
-          sizes="(min-width: 768px) 480px, 100vw"
+          sizes="(min-width: 1280px) 400px, (min-width: 768px) 480px, 100vw"
           loading="lazy"
           class:list={[
             "absolute inset-0 size-full object-contain transition-opacity duration-700",

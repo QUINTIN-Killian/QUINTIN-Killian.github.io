@@ -9,6 +9,12 @@ import { useTranslations } from "../i18n/ui";
 import { themeScript } from "../lib/theme";
 import "../styles/global.css";
 
+/**
+ * How much room the page content gets: a reading column for prose, the default
+ * for centred pages, and the full container for the grids.
+ */
+type Width = "prose" | "default" | "wide";
+
 interface Props {
   lang: Lang;
   /** Route of the page without its locale prefix, used to build the alternates. */
@@ -16,9 +22,16 @@ interface Props {
   /** Page name, appended to the site title. */
   title?: string;
   description?: string;
+  width?: Width;
 }
 
-const { lang, path, title, description } = Astro.props;
+const { lang, path, title, description, width = "default" } = Astro.props;
+
+const widths: Record<Width, string> = {
+  prose: "max-w-3xl",
+  default: "max-w-5xl",
+  wide: "max-w-7xl",
+};
 const t = useTranslations(lang);
 
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${t("site.role")}`;
@@ -72,7 +85,10 @@ const alternates = languageCodes.map((code) => ({
     </a>
     <Background />
     <Header lang={lang} path={path} />
-    <main id="main" class="mx-auto w-full max-w-5xl grow px-4 pt-(--header-height) sm:px-6">
+    <main
+      id="main"
+      class:list={["mx-auto w-full grow px-4 pt-(--header-height) sm:px-6", widths[width]]}
+    >
       <slot />
     </main>
     <Footer lang={lang} />
