@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. The site commits to a single dark treatment: light text and
+ * translucent panels layered over an aurora backdrop.
+ */
+@theme {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-canvas: #05080a;
+  --color-ink: #e8efeb;
+  --color-ink-muted: #9cb1a8;
+  --color-ink-faint: #6b7f77;
+
+  --color-accent: #3ddc84;
+  --color-accent-strong: #24b46a;
+  --color-accent-soft: #3ddc8422;
+
+  --color-panel: #ffffff0a;
+  --color-panel-strong: #ffffff14;
+  --color-line: #ffffff17;
+  --color-line-strong: #ffffff2e;
+
+  --header-height: 4rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Keep anchor targets clear of the fixed header. */
+    scroll-padding-top: calc(var(--header-height) + 2rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Frosted container used for every content block, echoing the glass panels
+     of the original portfolio. */
+  .panel {
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background-color: var(--color-panel);
+    backdrop-filter: blur(12px);
+  }
+
+  .lead {
+    color: var(--color-ink-muted);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  /* Small monospace pill listing a technology. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background-color: var(--color-panel-strong);
+    padding: 0.125rem 0.625rem;
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  /* Green rule that introduces a section heading. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background-color: var(--color-accent);
+    content: "";
+  }
+}
