@@ -1,0 +1,15 @@
+---
+name: Zappy
+order: 3
+repository: https://github.com/QUINTIN-Killian/Zappy
+stack:
+  - C
+  - C++
+  - Networking
+screenshots:
+  - ../../assets/projects/zappy-1.png
+---
+
+Zappy is a video game in which algorithms, called "AIs", have to level up as fast as they can in a
+world full of resources in order to dominate their enemies. The project pairs the AI clients and a
+graphical interface written in C++ with a server written in C.

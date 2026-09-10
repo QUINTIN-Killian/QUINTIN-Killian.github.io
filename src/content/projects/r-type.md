@@ -1,0 +1,15 @@
+---
+name: R-Type
+order: 1
+repository: https://github.com/QUINTIN-Killian/R-Type
+stack:
+  - C++
+  - ECS
+  - Networking
+screenshots:
+  - ../../assets/projects/r-type-1.png
+  - ../../assets/projects/r-type-2.png
+---
+
+An ECS game engine written in C++ with networking built in, used to ship a multiplayer R-Type and a
+multiplayer Pong on top of it.

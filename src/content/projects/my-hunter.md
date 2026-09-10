@@ -1,0 +1,14 @@
+---
+name: my_hunter
+order: 8
+repository: https://github.com/QUINTIN-Killian/my_hunter
+stack:
+  - C
+screenshots:
+  - ../../assets/projects/my-hunter-1.png
+  - ../../assets/projects/my-hunter-2.png
+  - ../../assets/projects/my-hunter-3.png
+---
+
+A video game written in C and inspired by the well-known Duck Hunt. The goal is to shoot down the
+ducks crossing the screen from one side to the other.

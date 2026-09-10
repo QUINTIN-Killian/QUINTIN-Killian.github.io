@@ -18,4 +18,19 @@ const faq = defineCollection({
   }),
 });
 
-export const collections = { bio, faq };
+/** Projects listed on the projects page, newest and most relevant first. */
+const projects = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      order: z.number().int().positive(),
+      repository: z.string().url(),
+      /** Playable or browsable build, when there is one. */
+      demo: z.string().url().optional(),
+      stack: z.array(z.string()).nonempty(),
+      screenshots: z.array(image()).default([]),
+    }),
+});
+
+export const collections = { bio, faq, projects };

@@ -1,0 +1,11 @@
+---
+name: Mini-Lib-C
+order: 20
+repository: https://github.com/QUINTIN-Killian/Mini-Lib-C
+stack:
+  - Assembly x86_64
+screenshots:
+  - ../../assets/projects/mini-lib-c-1.png
+---
+
+Mini Lib C is a library that reimplements a set of C standard library functions in x86_64 assembly.

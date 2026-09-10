@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+const entries = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projects = await Promise.all(
+  entries.map(async (entry) => ({ ...entry.data, Description: (await render(entry)).Content })),
+);
+---
+
+<BaseLayout
+  title="Projects"
+  description="Games, engines, compilers and system tools built by Killian QUINTIN in C, C++, Haskell, Godot and more."
+>
+  <PageHeader eyebrow="Projects" title="My projects">
+    A selection of the most relevant projects I have built so far. Every card links straight to its
+    repository.
+  </PageHeader>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {projects.map(({ name, repository, demo, stack, screenshots, Description }) => (
+      <ProjectCard
+        name={name}
+        repository={repository}
+        demo={demo}
+        stack={stack}
+        screenshots={screenshots}
+      >
+        <Description />
+      </ProjectCard>
+    ))}
+  </div>
+</BaseLayout>
