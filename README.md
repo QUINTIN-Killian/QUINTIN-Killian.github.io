@@ -3,6 +3,7 @@
 My personal portfolio, live at **[quintin-killian.github.io](https://quintin-killian.github.io)**.
 
 It introduces who I am, lists the skills I work with and links to every project I have published.
+It is served in English and in French, on a dark theme with a light one a click away.
 
 ## Stack
 
@@ -11,6 +12,7 @@ It introduces who I am, lists the skills I work with and links to every project 
 - [Tailwind CSS](https://tailwindcss.com) for styling, with the design tokens declared in
   `src/styles/global.css`
 - Content collections for the biography, the FAQ and the projects, validated at build time
+- English and French, with the French pages under `/fr/` and `hreflang` alternates on every page
 - GitHub Actions, which builds the site and deploys it to GitHub Pages on every push to `main`
 
 ## Getting started
@@ -35,15 +37,25 @@ npm run dev      # http://localhost:4321
 src/
 ├── assets/            Images optimised at build time (profile picture, logos, screenshots)
 ├── components/        Header, footer, background, cards and icons
+│   └── pages/         The body of each page, shared by both languages
 ├── content/           Markdown content
-│   ├── bio/           One file per biography paragraph
-│   ├── faq/           One file per question
-│   └── projects/      One file per project
+│   ├── bio/           One folder per language, one file per biography paragraph
+│   ├── faq/           One folder per language, one file per question
+│   └── projects/      One file per project, with a description in every language
 ├── data/              Site metadata, navigation, skills and social links
+├── i18n/              Languages, route prefixes and the interface dictionary
 ├── layouts/           The shared page shell
-├── pages/             One file per route
+├── lib/               Small helpers shared by the components
+├── pages/             One thin file per route; `fr/` mirrors the root
 └── styles/            Design tokens and shared component classes
 ```
+
+## Adding a language
+
+Add it to `languages` in `src/i18n/config.ts`; TypeScript then reports every string still missing,
+in `src/i18n/ui.ts` and in the data files. Add the matching folder under `src/content/bio/` and
+`src/content/faq/`, a `description` for each project, and a route file per page under
+`src/pages/<code>/`.
 
 ## Adding content
 
@@ -54,16 +66,21 @@ is missing. To add a project, drop a file in `src/content/projects/`:
 ---
 name: My project
 order: 1
+category: software # game, software or web
 repository: https://github.com/QUINTIN-Killian/my-project
 demo: https://example.com # optional
 stack:
   - C++
+description:
+  en: >-
+    What the project does, in a sentence or two.
+  fr: >-
+    Ce que fait le projet, en une phrase ou deux.
 screenshots:
   - ../../assets/projects/my-project-1.png # optional
 ---
-
-What the project does, in a sentence or two.
 ```
 
-`order` decides where the card appears on the projects page. Biography paragraphs and FAQ entries
-work the same way, in `src/content/bio/` and `src/content/faq/`.
+`order` decides where the card appears on the projects page and `category` which filter it answers
+to. Biography paragraphs and FAQ entries work the same way, in `src/content/bio/<language>/` and
+`src/content/faq/<language>/`.
