@@ -120,4 +120,49 @@
     background-color: var(--color-accent);
     content: "";
   }
+
+  /* Typography for rendered Markdown bodies. */
+  .prose {
+    color: var(--color-ink-muted);
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  .prose > * + * {
+    margin-top: 0.875rem;
+  }
+
+  .prose ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    list-style: none;
+  }
+
+  .prose li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+
+  .prose li::before {
+    position: absolute;
+    top: 0.6875rem;
+    left: 0.25rem;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    content: "";
+  }
+
+  .prose strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .prose a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }

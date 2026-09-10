@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  question: string;
+}
+
+const { question } = Astro.props;
+---
+
+<details class="panel group">
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium">
+    {question}
+    <Icon
+      name="chevron"
+      class="size-4 shrink-0 text-accent transition-transform group-open:rotate-180"
+    />
+  </summary>
+  <div class="prose border-t border-line px-5 py-4">
+    <slot />
+  </div>
+</details>
+
+<style>
+  /* Safari still paints its own disclosure triangle without this. */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

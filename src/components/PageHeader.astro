@@ -1,0 +1,17 @@
+---
+interface Props {
+  /** Short uppercase label above the title. */
+  eyebrow: string;
+  title: string;
+}
+
+const { eyebrow, title } = Astro.props;
+---
+
+<header class="pt-20 pb-12">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1 class="mt-4 font-display text-4xl font-bold sm:text-5xl">{title}</h1>
+  <div class="lead mt-4 max-w-2xl">
+    <slot />
+  </div>
+</header>

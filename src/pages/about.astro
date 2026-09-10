@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqItem from "../components/FaqItem.astro";
+import profilePicture from "../assets/profile.jpg";
+import { site } from "../data/site";
+
+const bioEntries = (await getCollection("bio")).sort((a, b) => a.data.order - b.data.order);
+const paragraphs = await Promise.all(
+  bioEntries.map(async (entry) => (await render(entry)).Content),
+);
+
+const faqEntries = (await getCollection("faq")).sort((a, b) => a.data.order - b.data.order);
+const questions = await Promise.all(
+  faqEntries.map(async (entry) => ({
+    question: entry.data.question,
+    Answer: (await render(entry)).Content,
+  })),
+);
+---
+
+<BaseLayout
+  title="About"
+  description="Who Killian QUINTIN is: biography, background, and a FAQ about what drives him."
+>
+  <section class="flex flex-col items-center gap-6 pt-20 pb-12 sm:flex-row sm:gap-8">
+    <Image
+      src={profilePicture}
+      alt={site.name}
+      width={256}
+      densities={[1, 2]}
+      loading="eager"
+      class="size-28 shrink-0 rounded-full border border-line-strong object-cover"
+    />
+    <div class="text-center sm:text-left">
+      <p class="eyebrow justify-center sm:justify-start">About</p>
+      <h1 class="mt-3 font-display text-4xl font-bold sm:text-5xl">{site.name}</h1>
+      <p class="mt-2 text-ink-muted">Software development student at EPITECH Lyon</p>
+    </div>
+  </section>
+
+  <section id="bio">
+    <h2 class="font-display text-2xl font-semibold">Biography</h2>
+    <div class="panel prose mt-6 p-6 sm:p-8">
+      {paragraphs.map((Paragraph) => (
+        <Paragraph />
+      ))}
+    </div>
+  </section>
+
+  <section id="faq" class="mt-20">
+    <h2 class="font-display text-2xl font-semibold">FAQ</h2>
+    <p class="lead mt-2 max-w-2xl">Get to know me better through the following questions.</p>
+    <div class="mt-6 flex flex-col gap-3">
+      {questions.map(({ question, Answer }) => (
+        <FaqItem question={question}>
+          <Answer />
+        </FaqItem>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
