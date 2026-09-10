@@ -8,6 +8,8 @@ interface Props {
 
 const { name, class: className } = Astro.props;
 const stroked = strokedIcons.has(name);
+const shape = iconPaths[name];
+const paths: readonly string[] = typeof shape === "string" ? [shape] : shape;
 ---
 
 <svg
@@ -21,5 +23,7 @@ const stroked = strokedIcons.has(name);
   aria-hidden="true"
   focusable="false"
 >
-  <path d={iconPaths[name]}></path>
+  {paths.map((path) => (
+    <path d={path} />
+  ))}
 </svg>

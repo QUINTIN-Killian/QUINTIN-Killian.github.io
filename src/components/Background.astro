@@ -33,7 +33,7 @@
     left: -10vw;
     width: 65vw;
     height: 65vw;
-    background: radial-gradient(circle, #12d47f66, transparent 68%);
+    background: radial-gradient(circle, var(--field-green), transparent 68%);
     animation: drift-a 26s ease-in-out infinite alternate;
   }
 
@@ -42,7 +42,7 @@
     right: -20vw;
     width: 70vw;
     height: 70vw;
-    background: radial-gradient(circle, #0e9dc866, transparent 68%);
+    background: radial-gradient(circle, var(--field-teal), transparent 68%);
     animation: drift-b 32s ease-in-out infinite alternate;
   }
 
@@ -51,7 +51,7 @@
     left: 20vw;
     width: 60vw;
     height: 60vw;
-    background: radial-gradient(circle, #7b4bd455, transparent 70%);
+    background: radial-gradient(circle, var(--field-violet), transparent 70%);
     animation: drift-c 38s ease-in-out infinite alternate;
   }
 
@@ -59,7 +59,7 @@
   .grid {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(#ffffff1a 1px, transparent 1px);
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
     background-size: 28px 28px;
     mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000, transparent 100%);
   }

@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. The site commits to a single dark treatment: light text and
- * translucent panels layered over an aurora backdrop.
+ * Design tokens. The dark treatment is the default and lives in `@theme`; the
+ * light one overrides the same variables further down. Both are translucent
+ * panels layered over an aurora backdrop.
  */
 @theme {
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -33,6 +34,36 @@
     scroll-behavior: smooth;
     /* Keep anchor targets clear of the fixed header. */
     scroll-padding-top: calc(var(--header-height) + 2rem);
+
+    /* Colour fields of the animated backdrop, tuned per theme. */
+    --field-green: #12d47f66;
+    --field-teal: #0e9dc866;
+    --field-violet: #7b4bd455;
+    --grid-dot: #ffffff1a;
+  }
+
+  /* Light theme: the same variables, redefined. */
+  :root[data-theme="light"] {
+    color-scheme: light;
+
+    --color-canvas: #f5f8f6;
+    --color-ink: #0d1714;
+    --color-ink-muted: #4a5a55;
+    --color-ink-faint: #5f706a;
+
+    --color-accent: #0a7a45;
+    --color-accent-strong: #085c34;
+    --color-accent-soft: #0a7a4514;
+
+    --color-panel: #ffffffcc;
+    --color-panel-strong: #ffffff;
+    --color-line: #0d17141f;
+    --color-line-strong: #0d171438;
+
+    --field-green: #12d47f33;
+    --field-teal: #0e9dc82e;
+    --field-violet: #7b4bd426;
+    --grid-dot: #0d171412;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -71,6 +102,17 @@
 }
 
 @layer components {
+  /* The switch offers the theme the visitor is not using. */
+  :root[data-theme="dark"] .icon-moon,
+  :root[data-theme="light"] .icon-sun {
+    display: none;
+  }
+
+  /* Logos drawn in white need a dark plate to stay visible on the light theme. */
+  :root[data-theme="light"] .skill-plate {
+    background-color: #101a17;
+  }
+
   /* Frosted container used for every content block, echoing the glass panels
      of the original portfolio. */
   .panel {

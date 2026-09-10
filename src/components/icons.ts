@@ -1,4 +1,4 @@
-/** Single-path SVG icons, kept inline so no icon font or image request is needed. */
+/** Inline SVG icons, so no icon font or image request is needed. Some need several paths. */
 export const iconPaths = {
   github:
     "M12 .5C5.73.5.99 5.24.99 11.5c0 4.85 3.15 8.96 7.51 10.42.55.1.75-.24.75-.53 0-.26-.01-1.13-.02-2.05-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-.99-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.02 1.13a10.4 10.4 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.74 1.01.74 2.04 0 1.47-.01 2.65-.01 3.01 0 .29.2.64.76.53a10.53 10.53 0 0 0 7.5-10.42C23.01 5.24 18.27.5 12 .5Z",
@@ -9,9 +9,20 @@ export const iconPaths = {
   chevron: "m6 9 6 6 6-6",
   terminal: "m4 17 6-5-6-5m8 10h8",
   play: "M8 5.5v13l11-6.5-11-6.5Z",
+  sun: [
+    "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",
+    "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  ],
+  moon: "M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z",
 } as const;
 
 export type IconName = keyof typeof iconPaths;
 
 /** Line icons need a stroke, brand glyphs are solid shapes. */
-export const strokedIcons: ReadonlySet<IconName> = new Set(["arrow", "chevron", "terminal"]);
+export const strokedIcons: ReadonlySet<IconName> = new Set([
+  "arrow",
+  "chevron",
+  "terminal",
+  "sun",
+  "moon",
+]);

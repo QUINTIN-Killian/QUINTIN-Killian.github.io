@@ -1,0 +1,14 @@
+---
+import Icon from "./Icon.astro";
+import { TOGGLE_ID } from "../lib/theme";
+---
+
+<button
+  type="button"
+  id={TOGGLE_ID}
+  class="grid size-9 place-items-center rounded-lg border border-line text-ink-muted transition-colors hover:border-line-strong hover:text-accent"
+>
+  <span class="sr-only">Switch colour theme</span>
+  <Icon name="sun" class="icon-sun size-4" />
+  <Icon name="moon" class="icon-moon size-4" />
+</button>

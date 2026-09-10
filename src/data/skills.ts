@@ -26,6 +26,8 @@ export interface Skill {
   logo?: ImageMetadata;
   /** Two or three characters shown instead of a logo. Defaults to the first two of the name. */
   mark?: string;
+  /** Set for logos drawn in white, which need a dark plate behind them on the light theme. */
+  plate?: boolean;
 }
 
 export interface SkillGroup {
@@ -43,9 +45,9 @@ export const skillGroups: SkillGroup[] = [
       { name: "C", logo: c },
       { name: "C++", logo: cpp },
       { name: "C#", logo: csharp },
-      { name: "Rust", logo: rust },
+      { name: "Rust", logo: rust, plate: true },
       { name: "Python", logo: python },
-      { name: "Bash", logo: bash },
+      { name: "Bash", logo: bash, plate: true },
       { name: "Haskell", logo: haskell },
       { name: "HTML", logo: html },
       { name: "CSS", logo: css },
@@ -79,7 +81,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Tools",
     skills: [
       { name: "Git", logo: git },
-      { name: "GitHub", logo: github },
+      { name: "GitHub", logo: github, plate: true },
       { name: "Trello", logo: trello },
     ],
   },
