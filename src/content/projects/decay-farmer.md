@@ -1,6 +1,6 @@
 ---
 name: Decay Farmer
-order: 2
+order: 3
 repository: https://github.com/QUINTIN-Killian/Decay-Farmer
 demo: https://killian-zz.itch.io/decay-farmer
 stack:

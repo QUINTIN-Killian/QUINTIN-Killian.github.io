@@ -1,6 +1,6 @@
 ---
 name: A-Maze-D
-order: 18
+order: 20
 repository: https://github.com/QUINTIN-Killian/A-Maze-D
 stack:
   - C

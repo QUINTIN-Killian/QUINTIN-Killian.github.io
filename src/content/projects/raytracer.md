@@ -1,6 +1,6 @@
 ---
 name: RayTracer
-order: 6
+order: 8
 repository: https://github.com/QUINTIN-Killian/RayTracer
 stack:
   - C++

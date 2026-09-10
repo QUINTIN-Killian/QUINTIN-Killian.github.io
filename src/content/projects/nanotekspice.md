@@ -1,6 +1,6 @@
 ---
 name: NanoTekSpice
-order: 11
+order: 13
 repository: https://github.com/QUINTIN-Killian/NanoTekSpice
 stack:
   - C++

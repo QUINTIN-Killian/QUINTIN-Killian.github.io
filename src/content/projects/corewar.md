@@ -1,6 +1,6 @@
 ---
 name: Corewar
-order: 16
+order: 18
 repository: https://github.com/QUINTIN-Killian/Corewar
 stack:
   - C

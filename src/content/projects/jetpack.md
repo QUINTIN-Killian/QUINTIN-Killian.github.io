@@ -1,6 +1,6 @@
 ---
 name: Jetpack
-order: 7
+order: 9
 repository: https://github.com/QUINTIN-Killian/Jetpack
 stack:
   - C

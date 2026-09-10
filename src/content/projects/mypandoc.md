@@ -1,6 +1,6 @@
 ---
 name: myPandoc
-order: 10
+order: 12
 repository: https://github.com/QUINTIN-Killian/myPandoc
 stack:
   - Haskell

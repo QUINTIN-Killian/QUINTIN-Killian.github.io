@@ -1,6 +1,6 @@
 ---
 name: my_sokoban
-order: 9
+order: 11
 repository: https://github.com/QUINTIN-Killian/my_sokoban
 stack:
   - C

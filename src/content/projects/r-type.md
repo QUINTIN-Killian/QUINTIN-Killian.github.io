@@ -1,6 +1,6 @@
 ---
 name: R-Type
-order: 1
+order: 2
 repository: https://github.com/QUINTIN-Killian/R-Type
 stack:
   - C++

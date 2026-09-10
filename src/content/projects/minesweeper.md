@@ -1,6 +1,6 @@
 ---
 name: MineSweeper
-order: 5
+order: 7
 repository: https://github.com/QUINTIN-Killian/MineSweeper
 stack:
   - C

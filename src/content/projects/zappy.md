@@ -1,6 +1,6 @@
 ---
 name: Zappy
-order: 3
+order: 4
 repository: https://github.com/QUINTIN-Killian/Zappy
 stack:
   - C

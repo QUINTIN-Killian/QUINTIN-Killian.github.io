@@ -1,6 +1,6 @@
 ---
 name: Arcade
-order: 4
+order: 5
 repository: https://github.com/QUINTIN-Killian/Arcade
 stack:
   - C++
