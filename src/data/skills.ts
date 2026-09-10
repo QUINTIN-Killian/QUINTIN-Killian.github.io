@@ -25,6 +25,7 @@ import sdl2 from "../assets/logos/sdl2.gif";
 import sfml from "../assets/logos/sfml.jpeg";
 import slint from "../assets/logos/slint.png";
 import sql from "../assets/logos/sql.png";
+import tailwindcss from "../assets/logos/tailwindcss.png";
 import trello from "../assets/logos/trello.png";
 import typescript from "../assets/logos/typescript.png";
 import unity from "../assets/logos/unity.png";
@@ -80,6 +81,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Slint", logo: slint, backdrop: "light" },
       { name: "Django", logo: django },
       { name: "React", logo: react },
+      { name: "Tailwind CSS", logo: tailwindcss, backdrop: "light" },
     ],
   },
   {
