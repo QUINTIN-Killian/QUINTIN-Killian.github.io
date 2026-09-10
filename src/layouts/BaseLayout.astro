@@ -3,7 +3,7 @@ import { Font } from "astro:assets";
 import Background from "../components/Background.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { site } from "../data/site";
+import { routes, site } from "../data/site";
 import { defaultLang, languageCodes, localePath, type Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
 import { themeScript } from "../lib/theme";
@@ -17,8 +17,12 @@ type Width = "prose" | "default" | "wide";
 
 interface Props {
   lang: Lang;
-  /** Route of the page without its locale prefix, used to build the alternates. */
-  path: string;
+  /**
+   * Route of the page without its locale prefix, used to build the canonical
+   * URL and the alternates. Pages that answer on no route of their own, such
+   * as the 404 document, leave it out and are marked as not indexable.
+   */
+  path?: string;
   /** Page name, appended to the site title. */
   title?: string;
   description?: string;
@@ -36,11 +40,13 @@ const t = useTranslations(lang);
 
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${t("site.role")}`;
 const pageDescription = description ?? t("site.description");
-const canonical = new URL(localePath(lang, path), Astro.site);
-const alternates = languageCodes.map((code) => ({
-  code,
-  href: new URL(localePath(code, path), Astro.site).href,
-}));
+const canonical = path ? new URL(localePath(lang, path), Astro.site) : undefined;
+const alternates = path
+  ? languageCodes.map((code) => ({
+      code,
+      href: new URL(localePath(code, path), Astro.site).href,
+    }))
+  : [];
 ---
 
 <!doctype html>
@@ -51,16 +57,19 @@ const alternates = languageCodes.map((code) => ({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {!canonical && <meta name="robots" content="noindex" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     {alternates.map(({ code, href }) => (
       <link rel="alternate" hreflang={code} href={href} />
     ))}
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(localePath(defaultLang, path), Astro.site)}
-    />
+    {path && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(localePath(defaultLang, path), Astro.site)}
+      />
+    )}
 
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
@@ -70,7 +79,7 @@ const alternates = languageCodes.map((code) => ({
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={lang} />
     <meta name="twitter:card" content="summary" />
 
@@ -84,7 +93,7 @@ const alternates = languageCodes.map((code) => ({
       {t("action.skipToContent")}
     </a>
     <Background />
-    <Header lang={lang} path={path} />
+    <Header lang={lang} path={path ?? routes.home} />
     <main
       id="main"
       class:list={["mx-auto w-full grow px-4 pt-(--header-height) sm:px-6", widths[width]]}
