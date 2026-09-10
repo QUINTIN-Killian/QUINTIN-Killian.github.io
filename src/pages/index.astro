@@ -1,16 +1,52 @@
 ---
-import "../styles/global.css";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import profilePicture from "../assets/profile.jpg";
+import { site } from "../data/site";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <title>Killian QUINTIN</title>
-  </head>
-  <body>
-    <h1>Killian QUINTIN</h1>
-  </body>
-</html>
+<BaseLayout>
+  <section class="flex min-h-[calc(100dvh-var(--header-height))] flex-col items-center justify-center gap-8 py-20 text-center">
+    <a href="/about/" class="group relative">
+      <span class="absolute -inset-1 rounded-full bg-accent/25 blur-md transition-opacity group-hover:opacity-100 sm:opacity-0"></span>
+      <Image
+        src={profilePicture}
+        alt={site.name}
+        width={288}
+        densities={[1, 2]}
+        loading="eager"
+        class="relative size-32 rounded-full border border-line-strong object-cover sm:size-36"
+      />
+    </a>
+
+    <div class="space-y-5">
+      <h1 class="font-display text-4xl font-bold sm:text-5xl md:text-6xl">
+        Welcome to the portfolio of
+        <br />
+        <a href="/about/" class="text-accent transition-colors hover:text-accent-strong">
+          {site.name}
+        </a>
+      </h1>
+      <p class="lead mx-auto max-w-2xl text-balance">
+        Get to know me better and discover my passions, my achievements and much more.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a
+        href="/projects/"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 font-medium text-canvas transition-colors hover:bg-accent-strong"
+      >
+        Browse my projects
+        <Icon name="arrow" class="size-4" />
+      </a>
+      <a
+        href="/contact/"
+        class="inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong px-5 py-3 font-medium text-ink transition-colors hover:bg-panel-strong"
+      >
+        Get in touch
+      </a>
+    </div>
+  </section>
+</BaseLayout>

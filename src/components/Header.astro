@@ -1,0 +1,179 @@
+---
+import Icon from "./Icon.astro";
+import { isCurrentPath, navigation, site } from "../data/site";
+
+const { pathname } = Astro.url;
+---
+
+<header class="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b border-line bg-canvas/70 backdrop-blur-xl">
+  <div class="mx-auto flex h-full max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a href="/" class="group flex items-center gap-2.5" aria-label={`${site.name} — home`}>
+      <span class="grid size-8 place-items-center rounded-lg border border-line-strong bg-panel-strong font-display text-sm font-bold text-accent">
+        KQ
+      </span>
+      <span class="hidden font-display text-sm font-semibold tracking-tight sm:block">
+        {site.name}
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+      {navigation.map((item) => {
+        const current = isCurrentPath(pathname, item.href);
+        return (
+          <div class="group relative">
+            <a
+              href={item.href}
+              aria-current={current ? "page" : undefined}
+              class:list={[
+                "flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                current ? "text-accent" : "text-ink-muted hover:text-ink",
+              ]}
+            >
+              {item.label}
+              {item.sections && (
+                <Icon
+                  name="chevron"
+                  class="size-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                />
+              )}
+            </a>
+            {item.sections && (
+              <div class="dropdown absolute top-full left-0 min-w-40 pt-2">
+                <div class="panel overflow-hidden p-1">
+                  {item.sections.map((section) => (
+                    <a
+                      href={section.href}
+                      class="block rounded-lg px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-panel-strong hover:text-ink"
+                    >
+                      {section.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+
+    <button
+      type="button"
+      id="menu-toggle"
+      class="relative z-50 grid size-9 place-items-center rounded-lg border border-line bg-panel-strong text-ink md:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+    >
+      <span class="sr-only">Open the menu</span>
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 bg-canvas/95 pt-(--header-height) backdrop-blur-xl md:hidden"
+  hidden
+>
+  <nav class="flex flex-col gap-1 p-6" aria-label="Main">
+    {navigation.map((item) => (
+      <a
+        href={item.href}
+        aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+        class:list={[
+          "rounded-xl px-4 py-3 font-display text-xl font-medium transition-colors",
+          isCurrentPath(pathname, item.href)
+            ? "bg-panel-strong text-accent"
+            : "text-ink-muted hover:bg-panel hover:text-ink",
+        ]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</div>
+
+<style>
+  /* The dropdown stays out of the way until the parent is hovered or focused. */
+  .dropdown {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+
+  .group:hover .dropdown,
+  .group:focus-within .dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Three bars morphing into a cross. */
+  .burger,
+  .burger::before,
+  .burger::after {
+    display: block;
+    width: 1rem;
+    height: 1.5px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition:
+      transform 0.25s ease,
+      opacity 0.2s ease;
+  }
+
+  .burger::before,
+  .burger::after {
+    position: absolute;
+    content: "";
+  }
+
+  .burger::before {
+    transform: translateY(-5px);
+  }
+
+  .burger::after {
+    transform: translateY(5px);
+  }
+
+  [aria-expanded="true"] .burger {
+    background-color: transparent;
+  }
+
+  [aria-expanded="true"] .burger::before {
+    transform: rotate(45deg);
+  }
+
+  [aria-expanded="true"] .burger::after {
+    transform: rotate(-45deg);
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    // Anchor links keep the user on the page, so close the menu by hand.
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+  }
+</script>

@@ -1,0 +1,25 @@
+---
+import { iconPaths, strokedIcons, type IconName } from "./icons";
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const stroked = strokedIcons.has(name);
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill={stroked ? "none" : "currentColor"}
+  stroke={stroked ? "currentColor" : "none"}
+  stroke-width={stroked ? 2 : undefined}
+  stroke-linecap={stroked ? "round" : undefined}
+  stroke-linejoin={stroked ? "round" : undefined}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={iconPaths[name]}></path>
+</svg>
