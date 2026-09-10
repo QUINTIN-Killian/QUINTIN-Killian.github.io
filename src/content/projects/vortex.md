@@ -3,14 +3,19 @@ name: Vortex
 order: 1
 repository: https://github.com/vortexfiles/www
 stack:
-  - TypeScript
-  - Next.js
-  - React
-  - Tailwind CSS
+  - Rust
+  - Slint
+  - ONNX Runtime
+  - Embeddings
+  - SQLite
+  - Tantivy
 screenshots: []
 ---
 
-Vortex gathers local storage, Google Drive, OneDrive, iCloud and FTP servers behind a single
-interface, and adds natural-language search powered by AI, rule-based automation, AES-256 encryption
-before anything leaves the machine and transfers to nearby devices. This repository holds the
-product's web interface.
+Vortex is a B2B file explorer that brings local storage and cloud accounts together in a single
+tree, then adds semantic search and classification suggestions on top. Everything runs on the
+workstation — no document content ever leaves it — and the AI module can be switched off entirely,
+falling back on search by name and by keyword. It is built in Rust as a multi-crate workspace, with
+a natively compiled Slint interface, quantized embeddings served by ONNX Runtime, and SQLite paired
+with Tantivy and sqlite-vec for indexing. The repository linked here holds the product's public
+website.
