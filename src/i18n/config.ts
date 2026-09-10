@@ -1,5 +1,6 @@
 export const languages = {
   en: { label: "English", short: "EN" },
+  fr: { label: "Français", short: "FR" },
 } as const;
 
 export type Lang = keyof typeof languages;

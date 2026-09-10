@@ -12,19 +12,19 @@ export interface Social {
 
 export const socials: Social[] = [
   {
-    name: { en: "GitHub" },
+    name: { en: "GitHub", fr: "GitHub" },
     handle: "@QUINTIN-Killian",
     href: "https://github.com/QUINTIN-Killian",
     icon: "github",
   },
   {
-    name: { en: "LinkedIn" },
+    name: { en: "LinkedIn", fr: "LinkedIn" },
     handle: "Killian QUINTIN",
     href: "https://www.linkedin.com/in/killian-quintin-85b6aa2a8",
     icon: "linkedin",
   },
   {
-    name: { en: "Email" },
+    name: { en: "Email", fr: "E-mail" },
     handle: "killian.quintin@epitech.eu",
     href: "mailto:killian.quintin@epitech.eu",
     icon: "mail",

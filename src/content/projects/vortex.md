@@ -19,5 +19,14 @@ description:
     a multi-crate workspace, with a natively compiled Slint interface, quantized embeddings
     served by ONNX Runtime, and SQLite paired with Tantivy and sqlite-vec for indexing. The
     repository linked here holds the product's public website.
+  fr: >-
+    Vortex est un explorateur de fichiers B2B qui réunit le stockage local et les comptes cloud
+    dans une seule arborescence, puis y ajoute la recherche sémantique et des suggestions de
+    classement. Tout s'exécute sur le poste de travail — aucun contenu de document n'en sort —
+    et le module d'IA peut être entièrement désactivé, la recherche se rabattant alors sur le
+    nom et les mots-clés. Il est construit en Rust sous forme de workspace multi-crates, avec
+    une interface Slint compilée nativement, des embeddings quantifiés servis par ONNX Runtime,
+    et SQLite associé à Tantivy et sqlite-vec pour l'indexation. Le dépôt lié ici héberge le
+    site public du produit.
 screenshots: []
 ---

@@ -9,5 +9,8 @@ description:
   en: >-
     myPandoc is a file conversion tool written in Haskell. It turns a JSON, XML or Markdown
     document into a JSON or XML one.
+  fr: >-
+    myPandoc est un outil de conversion de fichiers écrit en Haskell. Il transforme un document
+    JSON, XML ou Markdown en un document JSON ou XML.
 screenshots: []
 ---

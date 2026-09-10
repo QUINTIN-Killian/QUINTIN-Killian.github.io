@@ -7,6 +7,7 @@ import { projectCategories } from "./data/projects";
 /** Text repeated in every language. Keep the keys in sync with `Lang`. */
 const localizedText = z.object({
   en: z.string(),
+  fr: z.string(),
 });
 
 /** Paragraphs of the biography, one folder per language. */

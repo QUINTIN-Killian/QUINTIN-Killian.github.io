@@ -4,7 +4,7 @@ import Background from "../components/Background.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { site } from "../data/site";
-import { languageCodes, localePath, type Lang } from "../i18n/config";
+import { defaultLang, languageCodes, localePath, type Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
 import { themeScript } from "../lib/theme";
 import "../styles/global.css";
@@ -43,6 +43,11 @@ const alternates = languageCodes.map((code) => ({
     {alternates.map(({ code, href }) => (
       <link rel="alternate" hreflang={code} href={href} />
     ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(localePath(defaultLang, path), Astro.site)}
+    />
 
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
@@ -66,7 +71,7 @@ const alternates = languageCodes.map((code) => ({
       {t("action.skipToContent")}
     </a>
     <Background />
-    <Header lang={lang} />
+    <Header lang={lang} path={path} />
     <main id="main" class="mx-auto w-full max-w-5xl grow px-4 pt-(--header-height) sm:px-6">
       <slot />
     </main>

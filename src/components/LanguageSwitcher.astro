@@ -1,0 +1,33 @@
+---
+import { languageCodes, languages, localePath, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  /** Route without its locale prefix, so every link lands on the same page. */
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<nav
+  class="flex items-center gap-0.5 rounded-lg border border-line p-0.5"
+  aria-label={t("action.switchLanguage")}
+>
+  {languageCodes.map((code) => (
+    <a
+      href={localePath(code, path)}
+      hreflang={code}
+      aria-current={code === lang ? "true" : undefined}
+      class:list={[
+        "rounded-md px-2 py-1 font-mono text-xs font-semibold transition-colors",
+        code === lang ? "bg-panel-strong text-accent" : "text-ink-muted hover:text-ink",
+      ]}
+    >
+      <span class="sr-only">{languages[code].label}</span>
+      <span aria-hidden="true">{languages[code].short}</span>
+    </a>
+  ))}
+</nav>

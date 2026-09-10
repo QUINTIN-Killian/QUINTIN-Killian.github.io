@@ -8,6 +8,9 @@ stack:
 description:
   en: >-
     One of my very first C projects. my_printf mimics the behaviour of the printf function.
+  fr: >-
+    L'un de mes tout premiers projets en C. my_printf imite le comportement de la fonction
+    printf.
 screenshots:
   - ../../assets/projects/my-printf-1.png
 ---

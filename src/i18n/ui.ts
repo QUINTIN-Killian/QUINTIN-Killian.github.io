@@ -62,6 +62,68 @@ const ui = {
     "notFound.lead": "The link you followed is broken, or the page has moved somewhere else.",
     "notFound.back": "Back to the home page",
   },
+  fr: {
+    "site.role": "Développeur logiciel",
+    "site.description":
+      "Portfolio de Killian QUINTIN, étudiant en développement logiciel à EPITECH Lyon : biographie, compétences et projets en C, C++, Python, Haskell et développement de jeux vidéo.",
+
+    "nav.main": "Principale",
+    "nav.home": "Accueil",
+    "nav.about": "À propos",
+    "nav.skills": "Compétences",
+    "nav.projects": "Projets",
+    "nav.contact": "Contact",
+    "nav.biography": "Biographie",
+    "nav.faq": "FAQ",
+    "nav.openMenu": "Ouvrir le menu",
+    "nav.home.aria": "Killian QUINTIN — accueil",
+
+    "action.skipToContent": "Aller au contenu",
+    "action.switchTheme": "Changer de thème",
+    "action.switchLanguage": "Changer de langue",
+
+    "home.welcome": "Bienvenue sur le portfolio de",
+    "home.lead":
+      "Apprenez à mieux me connaître et découvrez mes passions, mes réalisations et bien d'autres choses encore.",
+    "home.browseProjects": "Voir mes projets",
+    "home.getInTouch": "Me contacter",
+
+    "about.title": "À propos",
+    "about.role": "Étudiant en développement logiciel à EPITECH Lyon",
+    "about.description":
+      "Qui est Killian QUINTIN : biographie, parcours et une FAQ sur ce qui l'anime.",
+    "about.biography": "Biographie",
+    "about.faq": "FAQ",
+    "about.faqLead": "Apprenez à mieux me connaître à travers les questions suivantes.",
+
+    "skills.title": "Mes compétences",
+    "skills.description":
+      "Langages de programmation, librairies, moteurs de jeu, outils et savoir-être de Killian QUINTIN.",
+    "skills.lead":
+      "Découvrez les compétences que j'ai développées au fil des années, des langages que j'écris tous les jours aux outils et aux habitudes qui m'accompagnent.",
+    "skills.softSkills": "Savoir-être",
+
+    "projects.title": "Mes projets",
+    "projects.description":
+      "Jeux, moteurs, compilateurs et outils système réalisés par Killian QUINTIN en C, C++, Rust, Haskell, Godot et plus encore.",
+    "projects.lead":
+      "Une sélection des projets les plus pertinents que j'ai réalisés jusqu'ici. Chaque carte renvoie directement vers son dépôt.",
+    "projects.filterAria": "Filtrer les projets par catégorie",
+    "projects.filterAll": "Tous",
+    "projects.repository": "Dépôt",
+    "projects.playIt": "Y jouer",
+    "projects.screenshot": "capture d'écran",
+
+    "contact.title": "Me contacter",
+    "contact.description": "Contactez Killian QUINTIN sur GitHub, LinkedIn ou par e-mail.",
+    "contact.lead":
+      "Envie d'échanger autour d'un projet, d'un stage ou simplement de discuter technique ? Choisissez le moyen qui vous convient le mieux.",
+
+    "notFound.title": "Cette page n'existe pas",
+    "notFound.description": "Cette page n'existe pas.",
+    "notFound.lead": "Le lien que vous avez suivi est cassé, ou la page a été déplacée ailleurs.",
+    "notFound.back": "Retour à l'accueil",
+  },
 } satisfies Record<Lang, Record<string, string>>;
 
 export type UIKey = keyof (typeof ui)["en"];

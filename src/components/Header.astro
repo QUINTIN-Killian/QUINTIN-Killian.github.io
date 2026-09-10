@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { getNavigation, isCurrentPath, routes, site } from "../data/site";
 import { localePath, type Lang } from "../i18n/config";
@@ -7,9 +8,11 @@ import { useTranslations } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
+  /** Route without its locale prefix, handed to the language switcher. */
+  path: string;
 }
 
-const { lang } = Astro.props;
+const { lang, path } = Astro.props;
 const t = useTranslations(lang);
 const navigation = getNavigation(lang);
 const { pathname } = Astro.url;
@@ -70,6 +73,8 @@ const { pathname } = Astro.url;
           );
         })}
       </nav>
+
+      <LanguageSwitcher lang={lang} path={path} />
 
       <ThemeToggle lang={lang} />
 

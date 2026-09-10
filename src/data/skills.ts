@@ -41,7 +41,7 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: { en: "Programming languages" },
+    title: { en: "Programming languages", fr: "Langages de programmation" },
     wide: true,
     skills: [
       { name: "C", logo: c },
@@ -59,7 +59,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "Libraries and frameworks" },
+    title: { en: "Libraries and frameworks", fr: "Librairies et frameworks" },
     wide: true,
     skills: [
       { name: "SFML", mark: "SF" },
@@ -73,14 +73,14 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "Game engines" },
+    title: { en: "Game engines", fr: "Moteurs de jeu" },
     skills: [
       { name: "Godot", logo: godot },
       { name: "Unity", logo: unity },
     ],
   },
   {
-    title: { en: "Tools" },
+    title: { en: "Tools", fr: "Outils" },
     skills: [
       { name: "Git", logo: git },
       { name: "GitHub", logo: github, plate: true },
@@ -88,7 +88,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "LLMs" },
+    title: { en: "LLMs", fr: "LLMs" },
     skills: [
       { name: "Claude", mark: "Cl" },
       { name: "Gemini", mark: "Gm" },
@@ -97,23 +97,23 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const softSkills: LocalizedText[] = [
-  { en: "Communication" },
-  { en: "Teamwork" },
-  { en: "Time management" },
-  { en: "Project management" },
-  { en: "Working under pressure" },
-  { en: "Open-mindedness" },
-  { en: "Leadership" },
-  { en: "Empathy" },
-  { en: "Creativity" },
-  { en: "Decision-making" },
-  { en: "Curiosity" },
-  { en: "Organisation" },
-  { en: "Perseverance" },
-  { en: "Autonomy" },
-  { en: "Team spirit" },
-  { en: "Rigour" },
-  { en: "Analysis" },
-  { en: "Synthesis" },
-  { en: "Determination" },
+  { en: "Communication", fr: "Communication" },
+  { en: "Teamwork", fr: "Travail en équipe" },
+  { en: "Time management", fr: "Gestion du temps" },
+  { en: "Project management", fr: "Gestion de projets" },
+  { en: "Working under pressure", fr: "Gestion de la pression" },
+  { en: "Open-mindedness", fr: "Ouverture d'esprit" },
+  { en: "Leadership", fr: "Leadership" },
+  { en: "Empathy", fr: "Empathie" },
+  { en: "Creativity", fr: "Créativité" },
+  { en: "Decision-making", fr: "Prise de décision" },
+  { en: "Curiosity", fr: "Curiosité" },
+  { en: "Organisation", fr: "Organisation" },
+  { en: "Perseverance", fr: "Persévérance" },
+  { en: "Autonomy", fr: "Autonomie" },
+  { en: "Team spirit", fr: "Esprit d'équipe" },
+  { en: "Rigour", fr: "Rigueur" },
+  { en: "Analysis", fr: "Analyse" },
+  { en: "Synthesis", fr: "Synthèse" },
+  { en: "Determination", fr: "Détermination" },
 ];
