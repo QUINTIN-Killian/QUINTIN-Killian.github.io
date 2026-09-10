@@ -7,7 +7,8 @@ It is served in English and in French, on a dark theme with a light one a click 
 
 ## Stack
 
-- [Astro](https://astro.build) — static output, zero JavaScript shipped unless a page needs it
+- [Astro](https://astro.build) for static output, with no JavaScript shipped unless a page needs
+  it
 - TypeScript in strict mode
 - [Tailwind CSS](https://tailwindcss.com) for styling, with the design tokens declared in
   `src/styles/global.css`

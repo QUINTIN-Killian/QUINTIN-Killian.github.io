@@ -15,7 +15,7 @@ const ui = {
     "nav.biography": "Biography",
     "nav.faq": "FAQ",
     "nav.openMenu": "Open the menu",
-    "nav.home.aria": "Killian QUINTIN — home",
+    "nav.home.aria": "Killian QUINTIN, home",
 
     "action.skipToContent": "Skip to content",
     "action.switchTheme": "Switch colour theme",
@@ -76,7 +76,7 @@ const ui = {
     "nav.biography": "Biographie",
     "nav.faq": "FAQ",
     "nav.openMenu": "Ouvrir le menu",
-    "nav.home.aria": "Killian QUINTIN — accueil",
+    "nav.home.aria": "Killian QUINTIN, accueil",
 
     "action.skipToContent": "Aller au contenu",
     "action.switchTheme": "Changer de thème",

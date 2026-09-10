@@ -38,7 +38,7 @@ const widths: Record<Width, string> = {
 };
 const t = useTranslations(lang);
 
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${t("site.role")}`;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${t("site.role")}`;
 const pageDescription = description ?? t("site.description");
 const canonical = path ? new URL(localePath(lang, path), Astro.site) : undefined;
 const alternates = path
