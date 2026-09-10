@@ -109,8 +109,13 @@
   }
 
   /* Logos drawn in white need a dark plate to stay visible on the light theme. */
-  :root[data-theme="light"] .skill-plate {
+  :root[data-theme="light"] .skill-backdrop-dark {
     background-color: #101a17;
+  }
+
+  /* Logos that ship their own opaque background sit on a matching tile. */
+  .skill-backdrop-light {
+    background-color: #ffffff;
   }
 
   /* Frosted container used for every content block, echoing the glass panels

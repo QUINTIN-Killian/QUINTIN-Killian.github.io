@@ -4,10 +4,12 @@ import type { LocalizedText } from "../i18n/config";
 
 import bash from "../assets/logos/bash.png";
 import c from "../assets/logos/c.png";
+import claude from "../assets/logos/claude.svg";
 import cpp from "../assets/logos/cpp.png";
 import csharp from "../assets/logos/csharp.png";
 import css from "../assets/logos/css.png";
 import django from "../assets/logos/django.png";
+import gemini from "../assets/logos/gemini.webp";
 import git from "../assets/logos/git.png";
 import github from "../assets/logos/github.png";
 import godot from "../assets/logos/godot.png";
@@ -15,8 +17,13 @@ import haskell from "../assets/logos/haskell.png";
 import html from "../assets/logos/html.png";
 import javascript from "../assets/logos/javascript.png";
 import python from "../assets/logos/python.png";
+import raylib from "../assets/logos/raylib.png";
 import react from "../assets/logos/react.png";
 import rust from "../assets/logos/rust.png";
+import sdl2 from "../assets/logos/sdl2.gif";
+// CSFML is the C binding of SFML and shares its mark.
+import sfml from "../assets/logos/sfml.jpeg";
+import slint from "../assets/logos/slint.png";
 import sql from "../assets/logos/sql.png";
 import trello from "../assets/logos/trello.png";
 import typescript from "../assets/logos/typescript.png";
@@ -28,8 +35,11 @@ export interface Skill {
   logo?: ImageMetadata;
   /** Two or three characters shown instead of a logo. Defaults to the first two of the name. */
   mark?: string;
-  /** Set for logos drawn in white, which need a dark plate behind them on the light theme. */
-  plate?: boolean;
+  /**
+   * Backing the logo needs to stay readable: `dark` for marks drawn in white,
+   * `light` for marks that ship their own opaque white background.
+   */
+  backdrop?: "dark" | "light";
 }
 
 export interface SkillGroup {
@@ -47,9 +57,9 @@ export const skillGroups: SkillGroup[] = [
       { name: "C", logo: c },
       { name: "C++", logo: cpp },
       { name: "C#", logo: csharp },
-      { name: "Rust", logo: rust, plate: true },
+      { name: "Rust", logo: rust, backdrop: "dark" },
       { name: "Python", logo: python },
-      { name: "Bash", logo: bash, plate: true },
+      { name: "Bash", logo: bash, backdrop: "dark" },
       { name: "Haskell", logo: haskell },
       { name: "HTML", logo: html },
       { name: "CSS", logo: css },
@@ -62,12 +72,12 @@ export const skillGroups: SkillGroup[] = [
     title: { en: "Libraries and frameworks", fr: "Librairies et frameworks" },
     wide: true,
     skills: [
-      { name: "SFML", mark: "SF" },
-      { name: "CSFML", mark: "CS" },
-      { name: "SDL2", mark: "SDL" },
-      { name: "raylib", mark: "ray" },
+      { name: "SFML", logo: sfml, backdrop: "light" },
+      { name: "CSFML", logo: sfml, backdrop: "light" },
+      { name: "SDL2", logo: sdl2, backdrop: "light" },
+      { name: "raylib", logo: raylib, backdrop: "light" },
       { name: "ncurses", mark: "nc" },
-      { name: "Slint", mark: "Sl" },
+      { name: "Slint", logo: slint, backdrop: "light" },
       { name: "Django", logo: django },
       { name: "React", logo: react },
     ],
@@ -83,15 +93,15 @@ export const skillGroups: SkillGroup[] = [
     title: { en: "Tools", fr: "Outils" },
     skills: [
       { name: "Git", logo: git },
-      { name: "GitHub", logo: github, plate: true },
+      { name: "GitHub", logo: github, backdrop: "dark" },
       { name: "Trello", logo: trello },
     ],
   },
   {
     title: { en: "LLMs", fr: "LLMs" },
     skills: [
-      { name: "Claude", mark: "Cl" },
-      { name: "Gemini", mark: "Gm" },
+      { name: "Claude", logo: claude },
+      { name: "Gemini", logo: gemini },
     ],
   },
 ];
