@@ -9,6 +9,7 @@ import cpp from "../assets/logos/cpp.png";
 import csharp from "../assets/logos/csharp.png";
 import css from "../assets/logos/css.png";
 import django from "../assets/logos/django.png";
+import docker from "../assets/logos/docker.webp";
 import gemini from "../assets/logos/gemini.webp";
 import git from "../assets/logos/git.png";
 import github from "../assets/logos/github.png";
@@ -95,6 +96,7 @@ export const skillGroups: SkillGroup[] = [
     title: { en: "Tools", fr: "Outils" },
     skills: [
       { name: "Git", logo: git },
+      { name: "Docker", logo: docker },
       { name: "GitHub", logo: github, backdrop: "dark" },
       { name: "Trello", logo: trello },
     ],
