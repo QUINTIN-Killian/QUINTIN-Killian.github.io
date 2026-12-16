@@ -2,21 +2,29 @@
 import Icon from "./Icon.astro";
 import { site } from "../data/site";
 import { socials } from "../data/socials";
-import type { Lang } from "../i18n/config";
+import { localePath, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/ui";
+import { llmsFullRoute } from "../lib/llms";
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
 const currentYear = new Date().getFullYear();
 const years = currentYear > site.startYear ? `${site.startYear}–${currentYear}` : site.startYear;
 ---
 
 <footer class="mt-24 border-t border-line">
   <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6">
-    <p class="text-sm text-ink-faint">
-      © {years} {site.name}
+    <p class="flex flex-col items-center gap-1 text-sm text-ink-faint sm:items-start">
+      <span>
+        © {years} {site.name}
+      </span>
+      <a href={localePath(lang, llmsFullRoute)} class="transition-colors hover:text-accent">
+        {t("llms.link")}
+      </a>
     </p>
     <ul class="flex items-center gap-2">
       {socials.map((social) => (

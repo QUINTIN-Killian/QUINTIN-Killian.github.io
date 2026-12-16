@@ -66,6 +66,11 @@ const ui = {
     "notFound.description": "This page does not exist.",
     "notFound.lead": "The link you followed is broken, or the page has moved somewhere else.",
     "notFound.back": "Back to the home page",
+
+    "llms.link": "Plain-text version for LLMs",
+    "llms.source": "Source",
+    "llms.category": "Category",
+    "llms.stack": "Stack",
   },
   fr: {
     "site.role": "Développeur logiciel",
@@ -133,6 +138,11 @@ const ui = {
     "notFound.description": "Cette page n'existe pas.",
     "notFound.lead": "Le lien que vous avez suivi est cassé, ou la page a été déplacée ailleurs.",
     "notFound.back": "Retour à l'accueil",
+
+    "llms.link": "Version texte pour les LLM",
+    "llms.source": "Source",
+    "llms.category": "Catégorie",
+    "llms.stack": "Technologies",
   },
 } satisfies Record<Lang, Record<string, string>>;
 

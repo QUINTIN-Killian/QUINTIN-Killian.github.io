@@ -6,6 +6,7 @@ import Header from "../components/Header.astro";
 import { routes, site } from "../data/site";
 import { defaultLang, languageCodes, localePath, type Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
+import { llmsFullRoute } from "../lib/llms";
 import { themeScript } from "../lib/theme";
 import "../styles/global.css";
 
@@ -60,6 +61,12 @@ const alternates = path
     {canonical && <link rel="canonical" href={canonical} />}
     {!canonical && <meta name="robots" content="noindex" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title={t("llms.link")}
+      href={localePath(lang, llmsFullRoute)}
+    />
     {alternates.map(({ code, href }) => (
       <link rel="alternate" hreflang={code} href={href} />
     ))}
