@@ -9,6 +9,10 @@ export const iconPaths = {
   chevron: "m6 9 6 6 6-6",
   terminal: "m4 17 6-5-6-5m8 10h8",
   play: "M8 5.5v13l11-6.5-11-6.5Z",
+  lock: [
+    "M5.5 11h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z",
+    "M8 11V7.5a4 4 0 0 1 8 0V11",
+  ],
   sun: [
     "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",
     "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
@@ -23,6 +27,7 @@ export const strokedIcons: ReadonlySet<IconName> = new Set([
   "arrow",
   "chevron",
   "terminal",
+  "lock",
   "sun",
   "moon",
 ]);
