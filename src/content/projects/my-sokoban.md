@@ -1,6 +1,6 @@
 ---
 name: my_sokoban
-order: 15
+order: 16
 category: game
 team: 1
 hidden: true

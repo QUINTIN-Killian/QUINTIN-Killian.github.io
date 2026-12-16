@@ -1,6 +1,6 @@
 ---
 name: Mini-Lib-C
-order: 26
+order: 27
 category: software
 team: 1
 hidden: true

@@ -1,6 +1,6 @@
 ---
 name: my_ftp
-order: 19
+order: 20
 category: software
 team: 1
 hidden: true

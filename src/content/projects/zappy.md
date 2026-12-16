@@ -1,6 +1,6 @@
 ---
 name: Zappy
-order: 8
+order: 9
 category: game
 team: 5
 repository: https://github.com/QUINTIN-Killian/Zappy

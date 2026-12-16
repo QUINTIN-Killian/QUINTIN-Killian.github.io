@@ -1,6 +1,6 @@
 ---
 name: MineSweeper
-order: 11
+order: 12
 category: game
 team: 1
 hidden: true

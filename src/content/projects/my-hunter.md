@@ -1,6 +1,6 @@
 ---
 name: my_hunter
-order: 14
+order: 15
 category: game
 team: 1
 hidden: true

@@ -1,6 +1,6 @@
 ---
 name: my_navy
-order: 20
+order: 21
 category: game
 team: 1
 hidden: true

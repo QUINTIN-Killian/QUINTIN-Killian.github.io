@@ -1,6 +1,6 @@
 ---
 name: ImageCompressor
-order: 18
+order: 19
 category: software
 team: 2
 repository: https://github.com/QUINTIN-Killian/ImageCompressor

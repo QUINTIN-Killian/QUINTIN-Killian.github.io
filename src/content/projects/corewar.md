@@ -1,6 +1,6 @@
 ---
 name: Corewar
-order: 22
+order: 23
 category: software
 team: 2
 hidden: true

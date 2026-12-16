@@ -1,6 +1,6 @@
 ---
 name: SlimeCrusher
-order: 6
+order: 7
 category: game
 team: 1
 repository: https://github.com/QUINTIN-Killian/Slime-Crusher

@@ -1,6 +1,6 @@
 ---
 name: my_radar
-order: 21
+order: 22
 category: software
 team: 1
 hidden: true

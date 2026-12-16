@@ -1,6 +1,6 @@
 ---
 name: Wolfram
-order: 25
+order: 26
 category: software
 team: 1
 hidden: true

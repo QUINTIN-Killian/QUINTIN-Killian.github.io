@@ -1,6 +1,6 @@
 ---
 name: Decay Farmer
-order: 7
+order: 8
 category: game
 team: 1
 repository: https://github.com/QUINTIN-Killian/Decay-Farmer

@@ -1,6 +1,6 @@
 ---
 name: NanoTekSpice
-order: 17
+order: 18
 category: software
 team: 3
 repository: https://github.com/QUINTIN-Killian/NanoTekSpice
