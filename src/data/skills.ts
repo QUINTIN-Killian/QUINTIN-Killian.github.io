@@ -2,6 +2,7 @@ import type { ImageMetadata } from "astro";
 
 import type { LocalizedText } from "../i18n/config";
 
+import antigravity from "../assets/logos/antigravity.png";
 import bash from "../assets/logos/bash.png";
 import c from "../assets/logos/c.png";
 import claude from "../assets/logos/claude.svg";
@@ -11,7 +12,6 @@ import css from "../assets/logos/css.png";
 import django from "../assets/logos/django.png";
 import docker from "../assets/logos/docker.webp";
 import express from "../assets/logos/express.png";
-import gemini from "../assets/logos/gemini.webp";
 import git from "../assets/logos/git.png";
 import github from "../assets/logos/github.png";
 import godot from "../assets/logos/godot.png";
@@ -115,7 +115,7 @@ export const skillGroups: SkillGroup[] = [
     title: { en: "AI tools", fr: "Outils IA" },
     skills: [
       { name: "Claude Code", logo: claude },
-      { name: "Gemini", logo: gemini },
+      { name: "Antigravity CLI", logo: antigravity },
     ],
   },
 ];
