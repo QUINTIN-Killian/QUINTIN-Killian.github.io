@@ -20,5 +20,6 @@ contributions:
   fr:
     - Analyse des documents XML et Markdown vers un modèle de document commun.
     - Écriture de ce modèle en JSON ou en XML.
-screenshots: []
+screenshots:
+  - ../../assets/projects/mypandoc-1.png
 ---
