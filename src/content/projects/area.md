@@ -34,4 +34,8 @@ contributions:
     - Gestion du déploiement et du build de l'APK mobile.
     - Intégration des actions Twitch et GitHub, déclenchées par webhooks.
     - Intégration des réactions Ntfy.
+screenshots:
+  - ../../assets/projects/area-1.png
+  - ../../assets/projects/area-2.png
+  - ../../assets/projects/area-3.png
 ---
