@@ -3,6 +3,7 @@ name: Wolfram
 order: 25
 category: software
 team: 1
+hidden: true
 repository: https://github.com/QUINTIN-Killian/Wolfram
 stack:
   - Haskell

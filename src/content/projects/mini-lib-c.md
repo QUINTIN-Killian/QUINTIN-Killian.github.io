@@ -3,6 +3,7 @@ name: Mini-Lib-C
 order: 26
 category: software
 team: 1
+hidden: true
 repository: https://github.com/QUINTIN-Killian/Mini-Lib-C
 stack:
   - Assembly x86_64

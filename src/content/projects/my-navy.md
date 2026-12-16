@@ -3,6 +3,7 @@ name: my_navy
 order: 20
 category: game
 team: 1
+hidden: true
 repository: https://github.com/QUINTIN-Killian/my_navy
 stack:
   - C

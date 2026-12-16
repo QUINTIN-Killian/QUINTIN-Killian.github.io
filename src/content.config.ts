@@ -43,6 +43,8 @@ const projects = defineCollection({
       category: z.enum(projectCategories),
       /** Number of people who built the project, 1 for a solo project. */
       team: z.number().int().positive(),
+      /** Keeps the project in the repository but out of every page. */
+      hidden: z.boolean().default(false),
       /** Left out when the repository is private. */
       repository: z.url().optional(),
       /** Playable or browsable build, when there is one. */

@@ -3,6 +3,7 @@ name: my_ls
 order: 27
 category: software
 team: 1
+hidden: true
 repository: https://github.com/QUINTIN-Killian/my_ls
 stack:
   - C

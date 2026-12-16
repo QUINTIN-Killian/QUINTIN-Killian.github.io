@@ -1,10 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../Icon.astro";
 import PageHeader from "../PageHeader.astro";
 import ProjectCard from "../ProjectCard.astro";
 import ProjectFilter from "../ProjectFilter.astro";
 import { projectCategories, type ProjectCategory } from "../../data/projects";
 import { routes } from "../../data/site";
+import { socials } from "../../data/socials";
 import type { Lang } from "../../i18n/config";
 import { useTranslations } from "../../i18n/ui";
 import { getProjects } from "../../lib/projects";
@@ -17,6 +19,8 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const projects = await getProjects();
+
+const github = socials.find((social) => social.icon === "github");
 
 const counts = Object.fromEntries(
   projectCategories.map((category) => [
@@ -56,4 +60,18 @@ const counts = Object.fromEntries(
       </ProjectCard>
     ))}
   </div>
+
+  {github && (
+    <p class="mt-12 text-center text-ink-muted">
+      <a
+        href={github.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 transition-colors hover:text-accent"
+      >
+        <Icon name="github" class="size-4" />
+        {t("projects.more")}
+      </a>
+    </p>
+  )}
 </BaseLayout>

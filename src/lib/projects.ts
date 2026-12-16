@@ -1,8 +1,11 @@
 import { getCollection } from "astro:content";
 
-/** Projects in the order the projects page lists them, most relevant first. */
+/**
+ * Projects shown on the site, most relevant first. Hidden projects are left
+ * out everywhere, so they never reach a page or the plain-text version.
+ */
 export async function getProjects() {
-  return (await getCollection("projects"))
+  return (await getCollection("projects", ({ data }) => !data.hidden))
     .map((entry) => entry.data)
     .sort((a, b) => a.order - b.order);
 }
