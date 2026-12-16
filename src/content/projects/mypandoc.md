@@ -1,6 +1,6 @@
 ---
 name: myPandoc
-order: 12
+order: 16
 category: software
 repository: https://github.com/QUINTIN-Killian/myPandoc
 stack:

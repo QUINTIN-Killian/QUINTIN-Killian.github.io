@@ -1,6 +1,6 @@
 ---
 name: my_sokoban
-order: 11
+order: 15
 category: game
 repository: https://github.com/QUINTIN-Killian/my_sokoban
 stack:

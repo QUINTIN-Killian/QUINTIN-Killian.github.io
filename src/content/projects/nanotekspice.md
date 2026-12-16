@@ -1,6 +1,6 @@
 ---
 name: NanoTekSpice
-order: 13
+order: 17
 category: software
 repository: https://github.com/QUINTIN-Killian/NanoTekSpice
 stack:

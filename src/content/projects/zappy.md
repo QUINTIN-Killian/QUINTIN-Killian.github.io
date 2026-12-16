@@ -1,6 +1,6 @@
 ---
 name: Zappy
-order: 4
+order: 8
 category: game
 repository: https://github.com/QUINTIN-Killian/Zappy
 stack:

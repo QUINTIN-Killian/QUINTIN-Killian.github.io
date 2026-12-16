@@ -43,7 +43,7 @@ const ui = {
 
     "projects.title": "My projects",
     "projects.description":
-      "Games, engines, compilers and system tools built by Killian QUINTIN in C, C++, Rust, Haskell, Godot and more.",
+      "Games, engines, compilers and system tools built by Killian QUINTIN in C, C++, Rust, Haskell, Godot, Unity and more.",
     "projects.lead":
       "A selection of the most relevant projects I have built so far. Every card links straight to its repository, unless the code is private.",
     "projects.filterAria": "Filter the projects by category",
@@ -106,7 +106,7 @@ const ui = {
 
     "projects.title": "Mes projets",
     "projects.description":
-      "Jeux, moteurs, compilateurs et outils système réalisés par Killian QUINTIN en C, C++, Rust, Haskell, Godot et plus encore.",
+      "Jeux, moteurs, compilateurs et outils système réalisés par Killian QUINTIN en C, C++, Rust, Haskell, Godot, Unity et plus encore.",
     "projects.lead":
       "Une sélection des projets les plus pertinents que j'ai réalisés jusqu'ici. Chaque carte renvoie directement vers son dépôt, sauf quand le code est privé.",
     "projects.filterAria": "Filtrer les projets par catégorie",

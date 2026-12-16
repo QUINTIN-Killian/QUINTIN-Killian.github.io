@@ -1,6 +1,6 @@
 ---
 name: Mini-Lib-C
-order: 22
+order: 26
 category: software
 repository: https://github.com/QUINTIN-Killian/Mini-Lib-C
 stack:

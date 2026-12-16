@@ -1,6 +1,6 @@
 ---
 name: my_ftp
-order: 15
+order: 19
 category: software
 repository: https://github.com/QUINTIN-Killian/my_ftp
 stack:

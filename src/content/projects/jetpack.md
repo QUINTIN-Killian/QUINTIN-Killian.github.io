@@ -1,6 +1,6 @@
 ---
 name: Jetpack
-order: 9
+order: 13
 category: game
 repository: https://github.com/QUINTIN-Killian/Jetpack
 stack:

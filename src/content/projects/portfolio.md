@@ -1,6 +1,6 @@
 ---
 name: Portfolio
-order: 6
+order: 10
 category: web
 repository: https://github.com/QUINTIN-Killian/QUINTIN-Killian.github.io
 stack:

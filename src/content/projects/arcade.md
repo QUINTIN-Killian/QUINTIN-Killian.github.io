@@ -1,6 +1,6 @@
 ---
 name: Arcade
-order: 5
+order: 9
 category: game
 repository: https://github.com/QUINTIN-Killian/Arcade
 stack:

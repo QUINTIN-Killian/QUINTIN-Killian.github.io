@@ -1,6 +1,6 @@
 ---
 name: Wolfram
-order: 21
+order: 25
 category: software
 repository: https://github.com/QUINTIN-Killian/Wolfram
 stack:
