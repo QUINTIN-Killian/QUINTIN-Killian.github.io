@@ -2,6 +2,7 @@
 name: Corewar
 order: 22
 category: software
+team: 2
 repository: https://github.com/QUINTIN-Killian/Corewar
 stack:
   - C

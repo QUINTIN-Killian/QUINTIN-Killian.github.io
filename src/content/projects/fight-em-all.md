@@ -2,6 +2,7 @@
 name: Fight'em All
 order: 3
 category: game
+team: 6
 stack:
   - Unity
   - C#

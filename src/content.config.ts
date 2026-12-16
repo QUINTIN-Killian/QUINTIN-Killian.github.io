@@ -35,6 +35,8 @@ const projects = defineCollection({
       name: z.string(),
       order: z.number().int().positive(),
       category: z.enum(projectCategories),
+      /** Number of people who built the project, 1 for a solo project. */
+      team: z.number().int().positive(),
       /** Left out when the repository is private. */
       repository: z.url().optional(),
       /** Playable or browsable build, when there is one. */

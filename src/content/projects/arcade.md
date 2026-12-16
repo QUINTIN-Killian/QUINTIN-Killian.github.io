@@ -2,6 +2,7 @@
 name: Arcade
 order: 9
 category: game
+team: 3
 repository: https://github.com/QUINTIN-Killian/Arcade
 stack:
   - C++

@@ -2,6 +2,7 @@
 name: my_sokoban
 order: 15
 category: game
+team: 1
 repository: https://github.com/QUINTIN-Killian/my_sokoban
 stack:
   - C

@@ -2,6 +2,7 @@
 name: Vortex
 order: 1
 category: software
+team: 4
 stack:
   - Rust
   - Slint

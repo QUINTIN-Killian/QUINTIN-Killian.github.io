@@ -17,6 +17,13 @@ export const iconPaths = {
     "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",
     "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
   ],
+  user: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z", "M4.5 21a7.5 7.5 0 0 1 15 0"],
+  users: [
+    "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
+    "M2 21a7 7 0 0 1 14 0",
+    "M16 3.13a4 4 0 0 1 0 7.75",
+    "M22 21a7 7 0 0 0-5-6.71",
+  ],
   moon: "M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z",
 } as const;
 
@@ -30,4 +37,6 @@ export const strokedIcons: ReadonlySet<IconName> = new Set([
   "lock",
   "sun",
   "moon",
+  "user",
+  "users",
 ]);

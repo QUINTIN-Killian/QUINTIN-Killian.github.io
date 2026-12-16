@@ -2,7 +2,7 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
-import { categoryLabels, type ProjectCategory } from "../data/projects";
+import { categoryLabels, teamLabel, type ProjectCategory } from "../data/projects";
 import type { Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/ui";
 
@@ -10,6 +10,8 @@ interface Props {
   lang: Lang;
   name: string;
   category: ProjectCategory;
+  /** Number of people who built the project. */
+  team: number;
   /** Private projects have no public repository to link to. */
   repository?: string;
   demo?: string;
@@ -17,7 +19,7 @@ interface Props {
   screenshots: ImageMetadata[];
 }
 
-const { lang, name, category, repository, demo, stack, screenshots } = Astro.props;
+const { lang, name, category, team, repository, demo, stack, screenshots } = Astro.props;
 const t = useTranslations(lang);
 ---
 
@@ -98,6 +100,10 @@ const t = useTranslations(lang);
     </ul>
 
     <div class="flex flex-wrap items-center gap-4 border-t border-line pt-3 text-sm">
+      <span class="inline-flex items-center gap-1.5 text-ink-muted">
+        <Icon name={team === 1 ? "user" : "users"} class="size-4" />
+        {teamLabel(team, lang)}
+      </span>
       <span class="inline-flex items-center gap-1.5 text-ink-muted">
         <Icon name={repository ? "github" : "lock"} class="size-4" />
         {t(repository ? "projects.repository" : "projects.privateRepository")}

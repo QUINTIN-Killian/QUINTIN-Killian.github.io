@@ -2,6 +2,7 @@
 name: my_printf
 order: 28
 category: software
+team: 2
 repository: https://github.com/QUINTIN-Killian/my_printf
 stack:
   - C

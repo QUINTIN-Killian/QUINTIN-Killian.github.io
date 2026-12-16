@@ -2,6 +2,7 @@
 name: WolfGarden
 order: 5
 category: game
+team: 3
 stack:
   - Unity
   - C#

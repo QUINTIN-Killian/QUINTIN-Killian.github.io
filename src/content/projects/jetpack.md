@@ -2,6 +2,7 @@
 name: Jetpack
 order: 13
 category: game
+team: 3
 repository: https://github.com/QUINTIN-Killian/Jetpack
 stack:
   - C

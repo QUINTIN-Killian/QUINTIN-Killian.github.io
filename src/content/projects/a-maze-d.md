@@ -2,6 +2,7 @@
 name: A-Maze-D
 order: 24
 category: software
+team: 3
 repository: https://github.com/QUINTIN-Killian/A-Maze-D
 stack:
   - C

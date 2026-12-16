@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content";
 
-import { categoryLabels } from "../data/projects";
+import { categoryLabels, teamLabel } from "../data/projects";
 import { routes, site } from "../data/site";
 import { skillGroups, softSkills, spokenLanguages } from "../data/skills";
 import { socials } from "../data/socials";
@@ -84,6 +84,7 @@ export async function buildLlmsFull(lang: Lang): Promise<string> {
       .map((project) => {
         const details = [
           `- ${t("llms.category")}${colon}${categoryLabels[project.category][lang]}`,
+          `- ${teamLabel(project.team, lang)}`,
           `- ${t("llms.stack")}${colon}${project.stack.join(", ")}`,
           `- ${t("projects.repository")}${colon}${project.repository ?? t("projects.privateRepository")}`,
         ];

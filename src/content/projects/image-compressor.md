@@ -2,6 +2,7 @@
 name: ImageCompressor
 order: 18
 category: software
+team: 2
 repository: https://github.com/QUINTIN-Killian/ImageCompressor
 stack:
   - Haskell

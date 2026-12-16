@@ -2,6 +2,7 @@
 name: DeadVector
 order: 4
 category: game
+team: 3
 stack:
   - Unity
   - C#

@@ -2,6 +2,7 @@
 name: my_radar
 order: 21
 category: software
+team: 1
 repository: https://github.com/QUINTIN-Killian/my_radar
 stack:
   - C

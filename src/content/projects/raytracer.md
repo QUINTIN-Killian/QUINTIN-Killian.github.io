@@ -2,6 +2,7 @@
 name: RayTracer
 order: 12
 category: software
+team: 4
 repository: https://github.com/QUINTIN-Killian/RayTracer
 stack:
   - C++

@@ -2,6 +2,7 @@
 name: MineSweeper
 order: 11
 category: game
+team: 1
 repository: https://github.com/QUINTIN-Killian/MineSweeper
 stack:
   - C

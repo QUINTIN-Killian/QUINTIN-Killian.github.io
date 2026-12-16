@@ -2,6 +2,7 @@
 name: NanoTekSpice
 order: 17
 category: software
+team: 3
 repository: https://github.com/QUINTIN-Killian/NanoTekSpice
 stack:
   - C++

@@ -2,6 +2,7 @@
 name: Portfolio
 order: 10
 category: web
+team: 1
 repository: https://github.com/QUINTIN-Killian/QUINTIN-Killian.github.io
 stack:
   - Astro

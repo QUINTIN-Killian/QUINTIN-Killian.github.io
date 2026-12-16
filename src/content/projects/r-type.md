@@ -2,6 +2,7 @@
 name: R-Type
 order: 2
 category: game
+team: 5
 repository: https://github.com/QUINTIN-Killian/R-Type
 stack:
   - C++

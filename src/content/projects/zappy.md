@@ -2,6 +2,7 @@
 name: Zappy
 order: 8
 category: game
+team: 5
 repository: https://github.com/QUINTIN-Killian/Zappy
 stack:
   - C
