@@ -2,7 +2,6 @@
 name: Vortex
 order: 1
 category: software
-repository: https://github.com/vortexfiles/www
 stack:
   - Rust
   - Slint
@@ -18,8 +17,7 @@ description:
     module can be switched off entirely, falling back on search by name and by keyword. It is
     built in Rust as a multi-crate workspace, with a natively compiled Slint interface, quantized
     embeddings served by llama.cpp, and SQLite paired with Tantivy and sqlite-vec for
-    indexing. Version 1.0 is due in June 2027, and the repository linked here holds the product's
-    public website.
+    indexing. Version 1.0 is due in June 2027.
   fr: >-
     Vortex est un explorateur de fichiers B2B, actuellement en cours de développement, qui réunit
     le stockage local et les comptes cloud dans une seule arborescence, puis y ajoute la
@@ -28,7 +26,6 @@ description:
     recherche se rabattant alors sur le nom et les mots-clés. Il est construit en Rust sous forme
     de workspace multi-crates, avec une interface Slint compilée nativement, des embeddings
     quantifiés servis par llama.cpp, et SQLite associé à Tantivy et sqlite-vec pour
-    l'indexation. La version 1.0 est attendue pour juin 2027, et le dépôt lié ici héberge le site
-    public du produit.
+    l'indexation. La version 1.0 est attendue pour juin 2027.
 screenshots: []
 ---
