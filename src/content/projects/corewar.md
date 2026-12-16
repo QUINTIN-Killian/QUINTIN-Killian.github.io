@@ -12,6 +12,11 @@ description:
   fr: >-
     Le Corewar est un projet C dans lequel des champions binaires s'affrontent dans une arène
     virtuelle.
+contributions:
+  en:
+    - Built a virtual machine that loads champions into a circular memory and runs them.
+  fr:
+    - Machine virtuelle qui charge les champions dans une mémoire circulaire et les exécute.
 screenshots:
   - ../../assets/projects/corewar-1.png
 ---

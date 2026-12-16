@@ -56,6 +56,7 @@ const ui = {
     "projects.privateRepository": "Private repository",
     "projects.playIt": "Play it",
     "projects.screenshot": "screenshot",
+    "projects.contributions": "What I did",
 
     "contact.title": "Get in touch",
     "contact.description": "Get in touch with Killian QUINTIN on GitHub, LinkedIn or by email.",
@@ -128,6 +129,7 @@ const ui = {
     "projects.privateRepository": "Dépôt privé",
     "projects.playIt": "Y jouer",
     "projects.screenshot": "capture d'écran",
+    "projects.contributions": "Ce que j'ai fait",
 
     "contact.title": "Me contacter",
     "contact.description": "Contactez Killian QUINTIN sur GitHub, LinkedIn ou par e-mail.",

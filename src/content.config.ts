@@ -10,6 +10,12 @@ const localizedText = z.object({
   fr: z.string(),
 });
 
+/** A list of items repeated in every language. Keep the keys in sync with `Lang`. */
+const localizedList = z.object({
+  en: z.array(z.string()).nonempty(),
+  fr: z.array(z.string()).nonempty(),
+});
+
 /** Paragraphs of the biography, one folder per language. */
 const bio = defineCollection({
   loader: glob({ pattern: "*/*.md", base: "./src/content/bio" }),
@@ -43,6 +49,8 @@ const projects = defineCollection({
       demo: z.url().optional(),
       stack: z.array(z.string()).nonempty(),
       description: localizedText,
+      /** What I did on the project, one point per item. */
+      contributions: localizedList,
       screenshots: z.array(image()).default([]),
     }),
 });

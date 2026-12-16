@@ -13,6 +13,13 @@ description:
   fr: >-
     La Mini-Lib-C est une librairie qui réimplémente un ensemble de fonctions de la librairie
     standard du C en assembleur x86_64.
+contributions:
+  en:
+    - Rewrote strlen, strchr, strrchr, memset, memcpy, strcmp, strncmp, strcasecmp, strpbrk, strstr and strcspn in x86_64 assembly.
+    - Packaged them in a shared library usable from any C project.
+  fr:
+    - Réécriture de strlen, strchr, strrchr, memset, memcpy, strcmp, strncmp, strcasecmp, strpbrk, strstr et strcspn en assembleur x86_64.
+    - Regroupement dans une bibliothèque partagée utilisable depuis n'importe quel projet C.
 screenshots:
   - ../../assets/projects/mini-lib-c-1.png
 ---

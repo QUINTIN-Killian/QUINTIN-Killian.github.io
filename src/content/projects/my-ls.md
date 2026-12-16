@@ -8,11 +8,16 @@ stack:
   - C
 description:
   en: >-
-    A follow-up to my_printf. The goal was to build a binary reproducing the Linux ls command,
-    including the -a, -d, -t, -r and -l options.
+    A reimplementation of the Linux ls command in C, and a follow-up to my_printf.
   fr: >-
-    Une suite à my_printf. L'objectif était de construire un binaire reproduisant la commande
-    Linux ls, avec les options -a, -d, -t, -r et -l.
+    Une réimplémentation de la commande Linux ls en C, dans la continuité de my_printf.
+contributions:
+  en:
+    - Read directories and file metadata with POSIX system calls.
+    - Implemented the -a, -d, -l, -t and -r options.
+  fr:
+    - Lecture des dossiers et des métadonnées des fichiers avec les appels système POSIX.
+    - Options -a, -d, -l, -t et -r.
 screenshots:
   - ../../assets/projects/my-ls-1.png
 ---

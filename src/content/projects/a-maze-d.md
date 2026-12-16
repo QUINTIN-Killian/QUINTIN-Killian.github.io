@@ -13,5 +13,12 @@ description:
   fr: >-
     A-Maze-D est un projet C de recherche de chemin où plusieurs robots doivent traverser un
     labyrinthe tout en gardant le trafic aussi fluide que possible.
+contributions:
+  en:
+    - Represented the maze as a graph of rooms and tunnels.
+    - Scheduled the robots' moves so that no room holds more than one robot per turn.
+  fr:
+    - Représentation du labyrinthe sous forme de graphe de salles et de tunnels.
+    - Ordonnancement des déplacements pour qu'une salle n'accueille qu'un robot par tour.
 screenshots: []
 ---

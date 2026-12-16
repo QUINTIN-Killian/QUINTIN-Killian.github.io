@@ -18,6 +18,15 @@ description:
     Le Jetpack réunit C, C++ et réseau autour d'un protocole textuel maison pour recréer le
     célèbre Jetpack Joyride en multijoueur. Il n'est pas encore terminé et ne comporte pas de
     condition de victoire.
+contributions:
+  en:
+    - Designed the communication protocol between the server and the clients.
+    - Built the animations.
+    - Built the lobby.
+  fr:
+    - Conception du protocole de communication entre le serveur et les clients.
+    - Développement des animations.
+    - Développement du lobby.
 screenshots:
   - ../../assets/projects/jetpack-1.png
   - ../../assets/projects/jetpack-2.png

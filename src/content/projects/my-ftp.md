@@ -14,5 +14,12 @@ description:
   fr: >-
     my_ftp est un projet C qui recrée un serveur FTP et implémente les principales commandes du
     protocole.
+contributions:
+  en:
+    - Built an FTP server in C on top of POSIX sockets.
+    - Implemented the main commands of the protocol.
+  fr:
+    - Serveur FTP en C construit sur les sockets POSIX.
+    - Implémentation des principales commandes du protocole.
 screenshots: []
 ---

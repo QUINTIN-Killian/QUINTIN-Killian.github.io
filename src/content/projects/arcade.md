@@ -19,6 +19,15 @@ description:
     Un projet C++ qui simule une borne d'arcade. Il embarque deux jeux, le démineur et le snake,
     et définit un protocole commun permettant de brancher et d'échanger n'importe quel jeu ou
     librairie graphique à l'exécution.
+contributions:
+  en:
+    - Defined a shared interface so games and graphics libraries load as shared libraries and swap at runtime.
+    - Built the Minesweeper.
+    - Integrated SFML as one of the interchangeable graphics libraries.
+  fr:
+    - Interface commune pour charger jeux et librairies graphiques en bibliothèques partagées, échangeables à l'exécution.
+    - Développement du démineur.
+    - Intégration de la SFML comme librairie graphique interchangeable.
 screenshots:
   - ../../assets/projects/arcade-1.png
   - ../../assets/projects/arcade-2.png

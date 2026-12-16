@@ -15,6 +15,15 @@ description:
     Un projet C réalisé avec la librairie graphique CSFML qui simule le vol d'avions au-dessus
     d'une carte. Les avions qui se touchent sont détruits, sauf s'ils se trouvent dans la portée
     d'une tour de contrôle.
+contributions:
+  en:
+    - Moved planes toward their destination and detected collisions between them.
+    - Protected planes within range of a control tower.
+    - Rendered the simulation with CSFML.
+  fr:
+    - Déplacement des avions vers leur destination et détection des collisions.
+    - Protection des avions à portée d'une tour de contrôle.
+    - Affichage de la simulation avec la CSFML.
 screenshots:
   - ../../assets/projects/my-radar-1.png
   - ../../assets/projects/my-radar-2.png

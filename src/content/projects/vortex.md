@@ -13,20 +13,24 @@ stack:
 description:
   en: >-
     Vortex is a B2B file explorer, currently in development, that brings local storage and cloud
-    accounts together in a single tree, then adds semantic search and classification suggestions
-    on top. Everything runs on the workstation (no document content ever leaves it) and the AI
-    module can be switched off entirely, falling back on search by name and by keyword. It is
-    built in Rust as a multi-crate workspace, with a natively compiled Slint interface, quantized
-    embeddings served by llama.cpp, and SQLite paired with Tantivy and sqlite-vec for
-    indexing. Version 1.0 is due in June 2027.
+    accounts together in a single tree, then adds semantic search and classification suggestions on
+    top. Everything runs on the workstation, so no document content ever leaves it. Version 1.0 is
+    due in June 2027.
   fr: >-
-    Vortex est un explorateur de fichiers B2B, actuellement en cours de développement, qui réunit
-    le stockage local et les comptes cloud dans une seule arborescence, puis y ajoute la
-    recherche sémantique et des suggestions de classement. Tout s'exécute sur le poste de travail
-    (aucun contenu de document n'en sort) et le module d'IA peut être entièrement désactivé, la
-    recherche se rabattant alors sur le nom et les mots-clés. Il est construit en Rust sous forme
-    de workspace multi-crates, avec une interface Slint compilée nativement, des embeddings
-    quantifiés servis par llama.cpp, et SQLite associé à Tantivy et sqlite-vec pour
-    l'indexation. La version 1.0 est attendue pour juin 2027.
+    Vortex est un explorateur de fichiers B2B, actuellement en cours de développement, qui réunit le
+    stockage local et les comptes cloud dans une seule arborescence, puis y ajoute la recherche
+    sémantique et des suggestions de classement. Tout s'exécute sur le poste de travail, donc aucun
+    contenu de document n'en sort. La version 1.0 est attendue pour juin 2027.
+contributions:
+  en:
+    - Built semantic search on quantized embeddings served by llama.cpp.
+    - Indexed files with SQLite, Tantivy and sqlite-vec.
+    - Kept the AI module optional, with a fallback on search by name and keyword.
+    - Built the interface with Slint, compiled natively, in a multi-crate Rust workspace.
+  fr:
+    - Recherche sémantique sur des embeddings quantifiés servis par llama.cpp.
+    - Indexation des fichiers avec SQLite, Tantivy et sqlite-vec.
+    - Module d'IA optionnel, avec un repli sur la recherche par nom et par mot-clé.
+    - Interface Slint compilée nativement, dans un workspace Rust multi-crates.
 screenshots: []
 ---

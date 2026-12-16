@@ -10,13 +10,18 @@ stack:
 description:
   en: >-
     A platformer built solo at Keimyung University, and my first real game in Unity. The player
-    fights through the level and defeats the final boss. It rests on a modular power-up system
-    (fire flower and ice flower) and on enemies with distinct behaviours: flying enemies that
-    dash, ground enemies that patrol, and a boss that does both.
+    fights through a slime-infested level and defeats the final boss before time runs out.
   fr: >-
-    Un jeu de plateforme développé seul à Keimyung University, et mon premier vrai jeu sur Unity.
-    Le joueur traverse le niveau en combattant des ennemis et affronte le boss final. Il repose sur
-    une architecture solide de gestion des power-ups (fleur de feu et fleur de glace) et sur des
-    ennemis aux comportements distincts : ennemis volants qui foncent, ennemis au sol qui
-    patrouillent et un boss qui fait les deux.
+    Un jeu de plateforme développé seul à Keimyung University, et mon premier vrai jeu sur Unity. Le
+    joueur traverse un niveau infesté de slimes et affronte le boss final avant la fin du temps
+    imparti.
+contributions:
+  en:
+    - "Built a modular power-up system: a fire flower that throws fireballs and an ice flower that freezes enemies."
+    - Programmed patrolling slimes, flying slimes that dash and a boss with a charge attack.
+    - Added checkpoints, lives, a timer and a score.
+  fr:
+    - "Système de power-ups modulaire : une fleur de feu qui lance des boules de feu et une fleur de glace qui gèle les ennemis."
+    - Slimes qui patrouillent, slimes volants qui foncent et un boss avec une attaque en charge.
+    - Points de sauvegarde, vies, chronomètre et score.
 ---

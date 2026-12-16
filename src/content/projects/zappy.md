@@ -18,6 +18,13 @@ description:
     Le Zappy est un jeu vidéo dans lequel des algorithmes, appelés « IA », doivent évoluer le
     plus vite possible dans un monde rempli de ressources afin de dominer leurs ennemis. Le
     projet associe les IA et une interface graphique écrites en C++ à un serveur écrit en C.
+contributions:
+  en:
+    - Built the server in C, handling clients over TCP with poll() and a plain-text protocol.
+    - Built a 2D graphical interface in C++ with SFML.
+  fr:
+    - Serveur en C, qui gère les clients en TCP avec poll() et un protocole textuel.
+    - Interface graphique 2D en C++ avec SFML.
 screenshots:
   - ../../assets/projects/zappy-1.png
 ---

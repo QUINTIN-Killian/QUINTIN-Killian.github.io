@@ -16,10 +16,13 @@ interface Props {
   repository?: string;
   demo?: string;
   stack: string[];
+  /** What I did on the project, one point per item. */
+  contributions: string[];
   screenshots: ImageMetadata[];
 }
 
-const { lang, name, category, team, repository, demo, stack, screenshots } = Astro.props;
+const { lang, name, category, team, repository, demo, stack, contributions, screenshots } =
+  Astro.props;
 const t = useTranslations(lang);
 ---
 
@@ -89,8 +92,18 @@ const t = useTranslations(lang);
       )}
     </h2>
 
-    <div class="grow text-sm leading-relaxed text-ink-muted">
-      <slot />
+    <div class="flex grow flex-col gap-3 text-sm leading-relaxed text-ink-muted">
+      <p>
+        <slot />
+      </p>
+      <div>
+        <p class="font-medium text-ink">{t("projects.contributions")}</p>
+        <ul class="mt-1 list-disc space-y-1 pl-5 marker:text-accent">
+          {contributions.map((contribution) => (
+            <li>{contribution}</li>
+          ))}
+        </ul>
+      </div>
     </div>
 
     <ul class="flex flex-wrap gap-1.5">

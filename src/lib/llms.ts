@@ -89,7 +89,13 @@ export async function buildLlmsFull(lang: Lang): Promise<string> {
           `- ${t("projects.repository")}${colon}${project.repository ?? t("projects.privateRepository")}`,
         ];
         if (project.demo) details.push(`- ${t("projects.playIt")}${colon}${project.demo}`);
-        return `### ${project.name}\n\n${project.description[lang].trim()}\n\n${details.join("\n")}`;
+        const contributions = project.contributions[lang].map((item) => `- ${item}`).join("\n");
+        return [
+          `### ${project.name}`,
+          project.description[lang].trim(),
+          `${t("projects.contributions")}${colon.trimEnd()}\n\n${contributions}`,
+          details.join("\n"),
+        ].join("\n\n");
       })
       .join("\n\n"),
 
