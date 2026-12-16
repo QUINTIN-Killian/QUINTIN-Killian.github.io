@@ -18,6 +18,7 @@ import godot from "../assets/logos/godot.png";
 import haskell from "../assets/logos/haskell.png";
 import html from "../assets/logos/html.png";
 import javascript from "../assets/logos/javascript.png";
+import lua from "../assets/logos/lua.webp";
 import postgresql from "../assets/logos/postgresql.webp";
 import python from "../assets/logos/python.png";
 import raylib from "../assets/logos/raylib.png";
@@ -65,6 +66,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "C#", logo: csharp },
       { name: "Rust", logo: rust, backdrop: "dark" },
       { name: "Python", logo: python },
+      { name: "Lua", logo: lua, backdrop: "light" },
       { name: "Bash", logo: bash, backdrop: "dark" },
       { name: "Haskell", logo: haskell },
       { name: "HTML", logo: html },
