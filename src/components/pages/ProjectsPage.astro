@@ -1,5 +1,4 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../PageHeader.astro";
 import ProjectCard from "../ProjectCard.astro";
@@ -8,6 +7,7 @@ import { projectCategories, type ProjectCategory } from "../../data/projects";
 import { routes } from "../../data/site";
 import type { Lang } from "../../i18n/config";
 import { useTranslations } from "../../i18n/ui";
+import { getProjects } from "../../lib/projects";
 
 interface Props {
   lang: Lang;
@@ -16,9 +16,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const projects = (await getCollection("projects"))
-  .map((entry) => entry.data)
-  .sort((a, b) => a.order - b.order);
+const projects = await getProjects();
 
 const counts = Object.fromEntries(
   projectCategories.map((category) => [
