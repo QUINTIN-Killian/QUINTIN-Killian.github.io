@@ -4,6 +4,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../Icon.astro";
 import profilePicture from "../../assets/profile.jpg";
 import { routes, site } from "../../data/site";
+import { skillGroups } from "../../data/skills";
+import { socials } from "../../data/socials";
 import { localePath, type Lang } from "../../i18n/config";
 import { useTranslations } from "../../i18n/ui";
 import { getProjects } from "../../lib/projects";
@@ -17,9 +19,27 @@ const t = useTranslations(lang);
 
 const FEATURED_COUNT = 3;
 const featured = (await getProjects()).slice(0, FEATURED_COUNT);
+
+/** Who the site is about, as schema.org data for search engines and crawlers. */
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: new URL(localePath(lang, routes.home), site.url).href,
+  image: new URL(profilePicture.src, site.url).href,
+  jobTitle: t("about.role"),
+  description: t("home.summary"),
+  affiliation: [
+    { "@type": "CollegeOrUniversity", name: "EPITECH Lyon" },
+    { "@type": "CollegeOrUniversity", name: "Keimyung University" },
+  ],
+  email: socials.find((social) => social.href.startsWith("mailto:"))?.href,
+  sameAs: socials.filter((social) => social.href.startsWith("https:")).map((social) => social.href),
+  knowsAbout: skillGroups.flatMap((group) => group.skills.map((skill) => skill.name)),
+};
 ---
 
-<BaseLayout lang={lang} path={routes.home}>
+<BaseLayout lang={lang} path={routes.home} structuredData={person}>
   <section class="flex min-h-[calc(100dvh-var(--header-height))] flex-col items-center justify-center gap-8 py-20 text-center">
     <a href={localePath(lang, routes.about)} class="group relative">
       <span class="absolute -inset-1 rounded-full bg-accent/25 blur-md transition-opacity group-hover:opacity-100 sm:opacity-0"></span>
