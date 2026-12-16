@@ -25,6 +25,9 @@ const ui = {
     "home.lead": "Get to know me better and discover my passions, my achievements and much more.",
     "home.browseProjects": "Browse my projects",
     "home.getInTouch": "Get in touch",
+    "home.summary":
+      "I am a software development student at EPITECH Lyon, spending my fourth year at Keimyung University in South Korea. I mainly develop in C, C++, C#, Rust and Python, build games with Unity and Godot, and want to work in the video game industry.",
+    "home.featured": "Featured projects",
 
     "about.title": "About",
     "about.role": "Software development student at EPITECH Lyon",
@@ -89,6 +92,9 @@ const ui = {
       "Apprenez à mieux me connaître et découvrez mes passions, mes réalisations et bien d'autres choses encore.",
     "home.browseProjects": "Voir mes projets",
     "home.getInTouch": "Me contacter",
+    "home.summary":
+      "Je suis étudiant en développement logiciel à EPITECH Lyon et je passe ma quatrième année à l'université Keimyung, en Corée du Sud. Je développe principalement en C, C++, C#, Rust et Python, je crée des jeux avec Unity et Godot, et je veux travailler dans l'industrie du jeu vidéo.",
+    "home.featured": "Projets phares",
 
     "about.title": "À propos",
     "about.role": "Étudiant en développement logiciel à EPITECH Lyon",
