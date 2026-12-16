@@ -112,9 +112,9 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "LLMs", fr: "LLMs" },
+    title: { en: "AI tools", fr: "Outils IA" },
     skills: [
-      { name: "Claude", logo: claude },
+      { name: "Claude Code", logo: claude },
       { name: "Gemini", logo: gemini },
     ],
   },
