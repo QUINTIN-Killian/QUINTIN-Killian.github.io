@@ -6,7 +6,7 @@ team: 5
 repository: https://github.com/QUINTIN-Killian/R-Type
 stack:
   - C++
-  - SFML
+  - raylib
   - ECS
   - Networking
 description:
