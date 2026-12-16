@@ -10,6 +10,7 @@ import csharp from "../assets/logos/csharp.png";
 import css from "../assets/logos/css.png";
 import django from "../assets/logos/django.png";
 import docker from "../assets/logos/docker.webp";
+import express from "../assets/logos/express.png";
 import gemini from "../assets/logos/gemini.webp";
 import git from "../assets/logos/git.png";
 import github from "../assets/logos/github.png";
@@ -17,15 +18,18 @@ import godot from "../assets/logos/godot.png";
 import haskell from "../assets/logos/haskell.png";
 import html from "../assets/logos/html.png";
 import javascript from "../assets/logos/javascript.png";
+import postgresql from "../assets/logos/postgresql.webp";
 import python from "../assets/logos/python.png";
 import raylib from "../assets/logos/raylib.png";
 import react from "../assets/logos/react.png";
+import redis from "../assets/logos/redis.webp";
 import rust from "../assets/logos/rust.png";
 import sdl2 from "../assets/logos/sdl2.gif";
 // CSFML is the C binding of SFML and shares its mark.
 import sfml from "../assets/logos/sfml.jpeg";
 import slint from "../assets/logos/slint.png";
 import sql from "../assets/logos/sql.png";
+import sqlite from "../assets/logos/sqlite.webp";
 import tailwindcss from "../assets/logos/tailwindcss.png";
 import trello from "../assets/logos/trello.png";
 import typescript from "../assets/logos/typescript.png";
@@ -81,6 +85,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "ncurses", mark: "nc" },
       { name: "Slint", logo: slint, backdrop: "light" },
       { name: "Django", logo: django },
+      { name: "Express", logo: express, backdrop: "light" },
       { name: "React", logo: react },
       { name: "Tailwind CSS", logo: tailwindcss, backdrop: "light" },
     ],
@@ -97,6 +102,9 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Git", logo: git },
       { name: "Docker", logo: docker },
+      { name: "PostgreSQL", logo: postgresql },
+      { name: "SQLite", logo: sqlite },
+      { name: "Redis", logo: redis },
       { name: "GitHub", logo: github, backdrop: "dark" },
       { name: "Trello", logo: trello },
     ],
