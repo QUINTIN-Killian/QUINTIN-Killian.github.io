@@ -108,6 +108,30 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+export interface SpokenLanguage {
+  name: LocalizedText;
+  level: LocalizedText;
+}
+
+export const spokenLanguages: SpokenLanguage[] = [
+  {
+    name: { en: "French", fr: "Français" },
+    level: { en: "Native", fr: "Langue maternelle" },
+  },
+  {
+    name: { en: "English", fr: "Anglais" },
+    level: { en: "B2 (TOEIC 855)", fr: "B2 (TOEIC 855)" },
+  },
+  {
+    name: { en: "Spanish", fr: "Espagnol" },
+    level: { en: "B1", fr: "B1" },
+  },
+  {
+    name: { en: "Korean", fr: "Coréen" },
+    level: { en: "A1/A2", fr: "A1/A2" },
+  },
+];
+
 export const softSkills: LocalizedText[] = [
   { en: "Communication", fr: "Communication" },
   { en: "Teamwork", fr: "Travail en équipe" },

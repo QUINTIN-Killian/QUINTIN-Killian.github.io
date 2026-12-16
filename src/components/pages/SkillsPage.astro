@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../PageHeader.astro";
 import SkillTile from "../SkillTile.astro";
 import { routes } from "../../data/site";
-import { skillGroups, softSkills } from "../../data/skills";
+import { skillGroups, softSkills, spokenLanguages } from "../../data/skills";
 import type { Lang } from "../../i18n/config";
 import { useTranslations } from "../../i18n/ui";
 
@@ -37,6 +37,18 @@ const t = useTranslations(lang);
         </ul>
       </section>
     ))}
+
+    <section class="panel p-6 sm:p-8 md:col-span-3">
+      <h2 class="font-display text-lg font-semibold">{t("skills.languages")}</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {spokenLanguages.map((language) => (
+          <li class="flex items-baseline justify-between gap-3 rounded-xl border border-line bg-panel-strong px-4 py-3">
+            <span class="font-medium">{language.name[lang]}</span>
+            <span class="font-mono text-xs text-accent">{language.level[lang]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <section class="panel p-6 sm:p-8 md:col-span-3">
       <h2 class="font-display text-lg font-semibold">{t("skills.softSkills")}</h2>

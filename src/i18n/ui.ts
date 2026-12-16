@@ -39,6 +39,7 @@ const ui = {
       "Programming languages, libraries, game engines, tools and soft skills of Killian QUINTIN.",
     "skills.lead":
       "Discover the skills I have developed over the years, from the languages I write every day to the tools and habits I work with.",
+    "skills.languages": "Languages",
     "skills.softSkills": "Soft skills",
 
     "projects.title": "My projects",
@@ -102,6 +103,7 @@ const ui = {
       "Langages de programmation, librairies, moteurs de jeu, outils et savoir-être de Killian QUINTIN.",
     "skills.lead":
       "Découvrez les compétences que j'ai développées au fil des années, des langages que j'écris tous les jours aux outils et aux habitudes qui m'accompagnent.",
+    "skills.languages": "Langues",
     "skills.softSkills": "Savoir-être",
 
     "projects.title": "Mes projets",
